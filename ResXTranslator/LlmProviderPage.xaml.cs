@@ -43,7 +43,7 @@ partial class LlmProviderPage : ModalSheetPage
         {
             await DisplayAlertAsync(
                 "Available on desktop",
-                "Ollama and LM Studio local endpoints are supported on Mac Catalyst and Windows.",
+                "Ollama, LM Studio, and Unsloth local endpoints are supported on Mac Catalyst and Windows.",
                 "OK");
             return;
         }

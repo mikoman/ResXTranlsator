@@ -10,7 +10,7 @@ interface ILlmProvider
     LlmProviderDescriptor Descriptor { get; }
     Task ValidateConnectionAsync(LlmConnectionProfile profile, CancellationToken cancellationToken = default);
     Task<IReadOnlyList<LlmModel>> GetModelsAsync(LlmConnectionProfile profile, CancellationToken cancellationToken = default);
-    IChatClient CreateChatClient(LlmConnectionProfile profile);
+    IChatClient CreateChatClient(LlmConnectionProfile profile, bool retryTransientFailures = true);
     LlmApiException MapError(HttpResponseMessage response, string responseText);
 }
 
@@ -74,6 +74,14 @@ sealed class LlmProviderRegistry
             "http://localhost:1234/v1/",
             LlmApiDialect.OpenAiChatCompletions,
             false,
+            true,
+            StandardCapabilities),
+        new(
+            LlmProviderId.Unsloth,
+            "Unsloth",
+            "http://localhost:8888/v1/",
+            LlmApiDialect.OpenAiChatCompletions,
+            true,
             true,
             StandardCapabilities),
         new(
@@ -254,8 +262,11 @@ sealed class HttpLlmProvider(
             .ToArray();
     }
 
-    public IChatClient CreateChatClient(LlmConnectionProfile profile) =>
-        new RetryingLlmChatClient(new ProtocolLlmChatClient(Descriptor, profile));
+    public IChatClient CreateChatClient(LlmConnectionProfile profile, bool retryTransientFailures = true)
+    {
+        var client = new ProtocolLlmChatClient(Descriptor, profile);
+        return retryTransientFailures ? new RetryingLlmChatClient(client) : client;
+    }
 
     public LlmApiException MapError(HttpResponseMessage response, string responseText) =>
         CreateApiException(Descriptor.Id, response, responseText);

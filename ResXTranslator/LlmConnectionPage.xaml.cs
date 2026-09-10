@@ -42,12 +42,14 @@ partial class LlmConnectionPage : ModalSheetPage
         InitializeComponent();
         PageTitleLabel.Text = $"{provider.Name} Connection";
         EndpointEntry.Text = endpoint.AbsoluteUri;
-        EndpointEntry.IsEnabled = provider.Id is LlmProviderId.Ollama or LlmProviderId.LmStudio or LlmProviderId.Custom;
+        EndpointEntry.IsEnabled = provider.IsLocal || provider.Id == LlmProviderId.Custom;
         ApiKeySection.IsVisible = provider.RequiresApiKey || provider.Id == LlmProviderId.Custom;
         KeyEntry.Placeholder = provider.RequiresApiKey ? "Required" : "Optional bearer token";
-        SecurityDetailLabel.Text = provider.IsLocal
-            ? "The app connects to this Mac or a private-network server. No inference engine is installed or started by ResXTranslator."
-            : "The credential is validated with the provider, then stored in this device's secure credential store.";
+        SecurityDetailLabel.Text = provider.Id == LlmProviderId.Unsloth
+            ? "Start Unsloth Studio, load a model, and create a key in Settings → API. The key is stored securely on this device."
+            : provider.IsLocal
+                ? "The app connects to this Mac or a private-network server. No inference engine is installed or started by ResXTranslator."
+                : "The credential is validated with the provider, then stored in this device's secure credential store.";
         RemoveButton.Text = provider.IsLocal ? "Reset" : "Remove Key";
         RenderStoredState(state);
 
@@ -106,7 +108,9 @@ partial class LlmConnectionPage : ModalSheetPage
         var confirmed = await DisplayAlertAsync(
             _provider.IsLocal ? "Reset connection?" : "Remove API key?",
             _provider.IsLocal
-                ? $"Reset {_provider.Name} to its default endpoint? Your selected model will be kept."
+                ? _provider.RequiresApiKey
+                    ? $"Reset {_provider.Name} to its default endpoint and remove its saved API key? Your selected model will be kept."
+                    : $"Reset {_provider.Name} to its default endpoint? Your selected model will be kept."
                 : $"Remove the saved {_provider.Name} key from this device? Your selected model will be kept.",
             _provider.IsLocal ? "Reset" : "Remove Key",
             "Cancel");
@@ -202,7 +206,7 @@ partial class LlmConnectionPage : ModalSheetPage
     void SetBusy(bool busy)
     {
         _isBusy = busy;
-        EndpointEntry.IsEnabled = !busy && _provider.Id is LlmProviderId.Ollama or LlmProviderId.LmStudio or LlmProviderId.Custom;
+        EndpointEntry.IsEnabled = !busy && (_provider.IsLocal || _provider.Id == LlmProviderId.Custom);
         KeyEntry.IsEnabled = !busy;
         RevealButton.IsEnabled = !busy;
         ConnectButton.Text = busy ? "Connecting…" : "Connect";

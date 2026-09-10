@@ -1239,6 +1239,7 @@ public partial class MainPage : ContentPage
             $"Queued {workQueue.Count} batches | model={model.Id} | pricing={GetPricingClass(model)} | maxConcurrency={concurrency}");
 
         using var failFastCancellation = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        Exception? firstFailure = null;
 
         async Task RunWorkerAsync()
         {
@@ -1277,8 +1278,13 @@ public partial class MainPage : ContentPage
                     RenderParallelProgress();
                 }
             }
-            catch
+            catch (Exception ex)
             {
+                if (ex is not OperationCanceledException)
+                {
+                    Interlocked.CompareExchange(ref firstFailure, ex, null);
+                }
+
                 // One malformed, rejected, or timed-out batch invalidates the
                 // current output. Stop queued and in-flight siblings immediately;
                 // completed responses remain in memory and are never written.
@@ -1304,14 +1310,9 @@ public partial class MainPage : ContentPage
                 "Translation",
                 $"Parallel queue stopped | batches={progress.CompletedBatches}/{progress.TotalBatches} | entries={progress.Completed:N0}/{progress.Total:N0}");
 
-            var rootFailure = workers
-                .Where(worker => worker.Exception is not null)
-                .SelectMany(worker => worker.Exception!.Flatten().InnerExceptions)
-                .FirstOrDefault(exception => exception is not OperationCanceledException);
-
-            if (rootFailure is not null)
+            if (firstFailure is not null)
             {
-                System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(rootFailure).Throw();
+                System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(firstFailure).Throw();
             }
 
             throw;

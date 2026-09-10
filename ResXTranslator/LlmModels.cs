@@ -12,7 +12,8 @@ enum LlmProviderId
     DeepSeek,
     Ollama,
     LmStudio,
-    Custom
+    Custom,
+    Unsloth
 }
 
 enum LlmApiDialect

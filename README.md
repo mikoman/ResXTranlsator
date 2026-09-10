@@ -3,223 +3,123 @@
 
   # ResXTranslator
 
-  **A focused native utility for translating RESX, CSV, and Excel localization files with cloud or local LLMs.**
+  **Translate RESX, CSV, and Excel localization files with cloud or local language models.**
 
   [![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
   [![.NET MAUI](https://img.shields.io/badge/.NET_MAUI-native_apps-512BD4)](https://learn.microsoft.com/dotnet/maui/)
   [![Microsoft.Extensions.AI](https://img.shields.io/badge/Microsoft.Extensions.AI-provider_neutral-6467F2)](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
   [![Desktop](https://img.shields.io/badge/Desktop-macOS_%7C_Windows-000000)](#platform-status)
 
-  Translate one file or an entire RESX tree, choose any compatible model and BCP-47 locale, monitor parallel requests in real time, and write validated output without replacing the source.
+  Select a file or a RESX folder. Connect a provider. Select a model. Select a target language. Translate the content into separate output files.
 </div>
 
 > [!IMPORTANT]
-> ResXTranslator is a source-built personal project with a domain-specific translation prompt for sports fan engagement and ticketing. Review machine-translated output before shipping it. The repository does not currently provide signed installers or an open-source license.
+> Build this personal project from source. The repository has no signed installers or open-source license.
+> The default translation instructions cover sports fan engagement and ticketing.
+> Review all machine translations before you release them.
 
 ## Contents
 
-- [Why ResXTranslator?](#why-resxtranslator)
-- [Feature highlights](#feature-highlights)
-- [How it works](#how-it-works)
+- [What the app does](#what-the-app-does)
+- [Build and run](#build-and-run)
+- [LLM provider setup](#llm-provider-setup)
+- [Translate files](#translate-files)
+- [Translation settings](#translation-settings)
 - [Supported inputs and outputs](#supported-inputs-and-outputs)
 - [Spreadsheet format](#spreadsheet-format)
-- [LLM provider setup](#llm-provider-setup)
 - [Translation pipeline](#translation-pipeline)
 - [Data, credentials, and diagnostics](#data-credentials-and-diagnostics)
+- [Troubleshooting](#troubleshooting)
 - [Platform status](#platform-status)
-- [Build and run](#build-and-run)
 - [Project structure](#project-structure)
 - [Dependencies](#dependencies)
-- [Troubleshooting](#troubleshooting)
 - [Known limitations](#known-limitations)
 - [Contributing](#contributing)
 - [Inspiration](#inspiration)
 
-## Why ResXTranslator?
+## What the app does
 
-ResXTranslator keeps a common localization job compact: select source content, connect an LLM provider, choose a strict-structured-output model and target locale, then translate. It is designed as a native macOS and Windows desktop utility instead of a large translation-management suite.
+ResXTranslator is a native .NET MAUI desktop app for macOS and Windows. It uses a large language model (LLM) to translate localization strings.
 
-The application can process a single `.resx`, `.csv`, or `.xlsx` file, or recursively discover source RESX files in a folder. It sends bounded batches to the selected provider, validates every structured response, and delays file writes until all network work for the job has succeeded.
+- Translate one `.resx`, `.csv`, or `.xlsx` file.
+- Translate source RESX files in a folder and all its subfolders.
+- Select one target language for each translation job.
+- Search languages by English name, native name, country, region, or language code.
+- Use neutral languages, regional variants, or script variants from the platform's culture catalog.
+- Export a single file to Excel or CSV.
+- Monitor request progress, elapsed time, retries, and token usage.
 
-## Feature highlights
+The language catalog uses BCP-47 codes to identify languages and their variants. Examples include `fr-CA`, `en-SG`, and `sr-Latn`.
 
-### Native workflow
-
-- Focused .NET MAUI interface with light/dark theme support and native controls.
-- Native file and recursive folder pickers on macOS and Windows, plus Finder drag-and-drop on macOS.
-- Searchable language catalog generated from the platform's globalization cultures.
-- Neutral languages plus regional and script variants, identified by BCP-47 codes such as `fr-CA`, `en-SG`, and `sr-Latn`.
-- Output links that reveal generated files in the platform file manager.
-- Reduce Motion-aware progress animation on macOS and Windows.
-
-### Flexible model selection
-
-- Presets for OpenRouter, OpenAI, Anthropic, Google Gemini, DeepSeek, Ollama, and LM Studio, plus one custom OpenAI-compatible endpoint.
-- Provider model catalogs where available, search by name/identifier, and manual model ID entry.
-- A required small strict JSON Schema compatibility test before a model can translate; cloud tests may incur charges.
-- Input/output pricing shown per million tokens when OpenRouter supplies fixed pricing.
-- Each provider remembers its own endpoint, model, compatibility result, and concurrency setting.
-- Persistent domain-and-tone instructions with immutable locale, placeholder, data-safety, and response rules.
-- Optional AI assistance that turns a short product description into editable domain instructions using the selected model.
-- Optional reasoning is disabled and excluded from responses; required reasoning is excluded and disclosed in usage.
-
-### Reliable translation jobs
-
-- Strict JSON-schema responses with exactly one validated result for every input ID.
-- Batches capped at 40 strings and 10,000 source characters.
-- Global fair queue that interleaves folder work across files.
-- Configurable 1–10 concurrency per provider: cloud presets default to four and local presets default to one. OpenRouter keeps its conservative two-request limit for free or unknown-price models.
-- Direct providers retry only connection failures and HTTP 408/429/5xx responses, at most twice after the initial request. Direct translation requests use a batch-sized output-token allowance so a local server finishes generation before the client-side safety guard. A malformed cloud response is never automatically repeated. For a local preset only, one oversized or incomplete completion is discarded and recovered as two smaller sub-batches.
-- OpenRouter retains its five-distinct-route recovery behavior. Requests never fail over to another configured provider.
-- 15-minute timeout per batch, whole-job cancellation, and no current-job partial output.
-- Live stages for sending, provider connection, streaming, validation, and file writing.
-- Whole-operation timing, per-request timing, streamed response size, retry attempts, and token usage.
-
-## How it works
-
-1. Choose a provider under **LLM Provider**, open **Manage…**, and connect its API key or local endpoint.
-2. Open **Choose…** beside **Model**, select a catalog entry or enter an exact model ID, then allow the disclosed strict-schema test to complete.
-3. Optionally open **Translation settings** to customize the product domain and tone, generate a draft from a short description, or change that provider's concurrency.
-4. Choose or drag in a `.resx`, `.csv`, or `.xlsx` file. Alternatively, choose a folder to scan its complete RESX tree.
-5. Choose one target language by English name, native name, country/region, or BCP-47 code.
-6. Select **Translate** and monitor the queue. **Cancel Translation** stops the whole job; **Open Diagnostics Log** reveals metadata-only lifecycle records.
-7. Reveal the generated file from the success result, or export the currently loaded single file to Excel/CSV.
-
-![Translation pipeline: source files are split into bounded batches, translated through the selected LLM provider, and written only after strict validation](docs/assets/translation-pipeline.svg)
-
-In short: source files → bounded batches → selected LLM provider → strict validation. A fully valid job writes localized output without replacing the source; any failed batch stops the job without writing current-job output.
-
-## Supported inputs and outputs
-
-| Source | What is translated | Translation output | Manual export |
-|---|---|---|---|
-| Single `.resx` | Plain string `<data>` entries that have a name and `<value>` and no `type` attribute | `<SourceName>.<culture>.resx` | `<SourceName>.xlsx` or `<SourceName>.csv` |
-| RESX folder | Every non-empty source `.resx` found recursively; known culture-suffixed outputs are ignored | One `<SourceName>.<culture>.resx` beside each source | Not available for folder selections |
-| `.xlsx` | Non-empty `Default` cells, falling back to `en-US` when present | `<SourceName>.translated.xlsx` | `<SourceName>.exported.xlsx` or `.csv` before translation; translated exports keep the `.translated` stem |
-| `.csv` | Same logical schema as Excel; quoted commas, quotes, and multiline values are supported | `<SourceName>.translated.csv` | `<SourceName>.exported.csv` or `.xlsx` before translation; translated exports keep the `.translated` stem |
-
-Single-file output is written beside the source when that directory is writable. Otherwise, the app falls back to `Documents/ResXTranslator`, then its application-data directory. Folder jobs write beside each source file and therefore require those folders to be writable.
-
-> [!NOTE]
-> RESX input is intentionally string-only. Typed/binary resources are skipped, and localized output is rebuilt as a minimal RESX containing the translated string entries. Original comments, metadata, ordering guarantees, and non-string resources are not copied into the localized file.
-
-## Spreadsheet format
-
-CSV and Excel files are translation-audit documents, not arbitrary two-column spreadsheets.
-
-### Required structure
-
-- A header row containing `Default`.
-- At least one adjacent language/status pair, for example `en-US` followed by `en-US Status`.
-- Every CSV data row must contain the same number of columns as the header.
-- For Excel, the first worksheet matching this structure is used.
-
-Optional conventions understood by the importer:
-
-- If `Default` is blank for a row, `en-US` is used as the source when available.
-- If `DefaultFile` exists, language/status pairs are discovered after that column.
-- If `Missing` exists, it marks the end of the language-column region.
-
-Example:
-
-| Key | Default | DefaultFile | en-US | en-US Status | Missing |
-|---|---|---|---|---|---|
-| `WelcomeTitle` | Welcome | `AppResources.resx` | Welcome | Approved |  |
-| `BuyTickets` | Buy tickets | `AppResources.resx` | Buy tickets | Approved |  |
-
-Translating to `fr-CA` inserts `fr-CA` and `fr-CA Status` after the last existing language/status pair. Translation values are populated and status cells are left blank for review. A target language that already exists cannot be added again.
-
-## LLM provider setup
-
-The first release stores one configuration for each preset and one custom profile:
-
-| Provider | Setup | Notes |
-|---|---|---|
-| OpenRouter | [Create an API key](https://openrouter.ai/keys) | Keeps catalog pricing and five-route recovery inside OpenRouter. |
-| OpenAI | [Create an API key](https://platform.openai.com/api-keys) | Uses OpenAI chat completions with strict JSON Schema. |
-| Anthropic | [Anthropic Console](https://console.anthropic.com/settings/keys) | Uses native Messages streaming and structured outputs. |
-| Google Gemini | [Google AI Studio API keys](https://aistudio.google.com/app/apikey) | Uses native Gemini model discovery and streaming. |
-| DeepSeek | [DeepSeek API keys](https://platform.deepseek.com/api_keys) | Uses the Responses dialect for strict structured output. |
-| Ollama | [Install and run Ollama separately](https://docs.ollama.com/) | macOS and Windows; defaults to `http://localhost:11434/v1/`. |
-| LM Studio | [Start LM Studio's local server](https://lmstudio.ai/docs/developer/core/server) | macOS and Windows; defaults to `http://localhost:1234/v1/`. |
-| Custom OpenAI-compatible | Provider-specific | HTTPS is accepted anywhere; HTTP is limited to loopback/private-network hosts. The bearer key is optional. |
-
-ResXTranslator does not discover, install, start, stop, or manage a local inference server. Both desktop targets expose Ollama and LM Studio, and their endpoints can be edited for a private LAN host.
-
-Every provider also supports an exact manual model ID. A model remains blocked until a small request proves that the endpoint honors the required strict JSON Schema and preserves several non-sequential IDs exactly. Successful results are cached for the provider, endpoint, model, and schema-contract version; changing any of them invalidates the cache.
-
-## Translation pipeline
-
-ResXTranslator uses `Microsoft.Extensions.AI.IChatClient` as its provider-neutral request boundary. OpenAI-compatible providers use chat completions, Anthropic and Gemini use their native formats, DeepSeek uses Responses, and OpenRouter retains its existing specialized pipeline. All paths stream and require a strict JSON schema. Each batch generates a schema whose translation properties are the exact requested IDs, preventing a conforming engine from renumbering, duplicating, or omitting them. The default domain guidance covers sports fan engagement and ticketing, but it can be edited in **Translation settings**. The app always adds non-editable rules for the exact locale, placeholders, interpolation tokens, markup, URLs, whitespace, line breaks, proper nouns, untrusted source data, and exact response IDs.
-
-The optional AI helper makes one potentially billable request to the selected model and replaces only the settings-sheet draft. The generated instructions do not become active until **Save** is selected. Its own system instruction is built into the application and is not editable.
-
-The pipeline is deliberately conservative:
-
-1. Read eligible source strings and split them by count and character budget.
-2. Schedule batches through one shared queue; folder batches are ordered round-robin by file.
-3. Send the request only to the active provider and selected model.
-4. Stream progress and accumulate the structured response in memory.
-5. Reject missing, duplicate, unexpected, or malformed translation IDs.
-6. Retry only eligible transient direct-provider failures, or use OpenRouter's distinct-route recovery; never switch configured providers.
-7. Write files only after the complete queue validates.
-
-Concurrency can be set from 1 through 10 independently for every provider. Cloud providers default to four and local engines default to one. For OpenRouter only, free and unknown/variable-price models use the conservative two-request limit; catalog-supplied fixed pricing is displayed. Other providers show **Pricing managed by provider**. Up to four active requests are shown individually in the compact progress area; any additional active requests are summarized.
-
-## Data, credentials, and diagnostics
-
-Using a cloud or LAN endpoint sends the selected source strings, target locale, model ID, and translation instructions to that endpoint. OpenRouter may additionally route the request to the model provider. Provider terms, privacy policies, rate limits, retention, and charges apply. A local endpoint keeps inference local only to the extent guaranteed by the separately managed server and model.
-
-- **API keys:** Stored separately per provider in the macOS login Keychain for local Mac Catalyst builds and in .NET MAUI `SecureStorage` on Windows. Keys are never stored in application preferences or shown again after the connection sheet closes.
-- **Ordinary preferences:** The active provider, endpoints, selected model IDs, compatibility fingerprints, per-provider concurrency, and custom domain-and-tone instructions are stored in ordinary app preferences. Existing OpenRouter model and concurrency settings migrate idempotently and OpenRouter remains active after upgrade.
-- **Translation content:** Held in memory while a job runs. The app does not write partial current-job translations before the full queue validates.
-- **Diagnostics:** The local log records timestamps, short request/session IDs, model and locale metadata, counts, routing stages, token totals, response sizes, durations, and exception messages. Callers are designed not to log credentials, headers, prompts, or source/translated string content.
-- **Log rotation:** `resxtranslator.log` rotates at approximately 1 MB to one `resxtranslator.previous.log` file under the app-data `Logs` directory.
-
-## Platform status
-
-| Platform | Target framework | Configured minimum | Status |
-|---|---|---:|---|
-| macOS via Mac Catalyst | `net10.0-maccatalyst` | Mac Catalyst 15.0 | Primary development and runtime target |
-| Windows | `net10.0-windows10.0.19041.0` | Windows 10 build 17763 | Desktop target; build and runtime validation require Windows |
-
-Folder selection uses the native document picker on Mac Catalyst and the WinRT folder picker on Windows.
+The app supports light and dark themes. Progress animations respect the platform's Reduce Motion setting. macOS also supports file selection through Finder drag and drop.
 
 ## Build and run
 
 ### Prerequisites
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0). The project currently has no `global.json`, so your installed SDK selection rules apply.
-- macOS with the Xcode command-line tools and full Xcode installation for Mac Catalyst builds, or Windows with the .NET MAUI Visual Studio workload.
-- The platform workload you intend to build.
-- Credentials for a supported cloud provider, or a separately installed and running Ollama/LM Studio server on the desktop or private LAN.
+| Requirement | macOS | Windows |
+|---|---|---|
+| SDK | [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) | [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) |
+| Development tools | Full Xcode installation and Xcode command-line tools | Visual Studio with the .NET MAUI workload, or the MAUI command-line workload |
+| MAUI workload | `maui-maccatalyst` | The MAUI workload for Windows |
+| Translation provider | A supported cloud account or a separate local server | A supported cloud account or a separate local server |
 
-On macOS, install only the Mac Catalyst MAUI workload:
+The repository has no `global.json`. Your .NET installation determines which SDK the build uses.
 
-```bash
-sudo dotnet workload install maui-maccatalyst
-```
+Cloud providers require credentials. Local translation requires a running Ollama, LM Studio, or Unsloth Studio server and a compatible model. Unsloth also requires a Studio API key.
 
-Whether `sudo` is needed depends on how and where the .NET SDK was installed. Confirm the result with `dotnet workload list`.
+### Install the platform workload
 
-On Windows, install the **.NET Multi-platform App UI development** workload in Visual Studio Installer, or install the host-supported MAUI workload with `dotnet workload install maui`.
-
-### Clone and restore
+On macOS, run:
 
 ```bash
-git clone https://github.com/mikoman/ResXTranlsatorMaui.git
-cd ResXTranlsatorMaui
-dotnet restore ResXTranslator/ResXTranslator.csproj
+dotnet workload install maui-maccatalyst
 ```
 
-### Build for Mac Catalyst
+If your SDK installation requires administrator access, use `sudo` for this command.
+
+On Windows, select **.NET Multi-platform App UI development** in Visual Studio Installer. Alternatively, run:
+
+```powershell
+dotnet workload install maui
+```
+
+Check the installed workloads:
+
+```bash
+dotnet workload list
+```
+
+### Clone and restore the project
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/mikoman/ResXTranlsatorMaui.git
+   ```
+
+2. Change to the repository directory:
+
+   ```bash
+   cd ResXTranlsatorMaui
+   ```
+
+3. Restore the project dependencies:
+
+   ```bash
+   dotnet restore ResXTranslator/ResXTranslator.csproj
+   ```
+
+### Build for macOS
+
+Run this command from the repository directory:
 
 ```bash
 dotnet build ResXTranslator/ResXTranslator.csproj \
   -f net10.0-maccatalyst
 ```
 
-### Build and launch on macOS
+To build and start the app, run:
 
 ```bash
 dotnet build ResXTranslator/ResXTranslator.csproj \
@@ -227,7 +127,7 @@ dotnet build ResXTranslator/ResXTranslator.csproj \
   -t:Run
 ```
 
-Debug builds default to the current Mac's architecture, such as `maccatalyst-arm64` on Apple silicon. The application bundle is written beneath:
+Debug builds use the current Mac's architecture by default. For example, Apple silicon uses `maccatalyst-arm64`. The build writes the app bundle below this path:
 
 ```text
 ResXTranslator/bin/Debug/net10.0-maccatalyst/<runtime-identifier>/ResXTranslator.app
@@ -235,117 +135,443 @@ ResXTranslator/bin/Debug/net10.0-maccatalyst/<runtime-identifier>/ResXTranslator
 
 ### Build for Windows
 
-Run on Windows:
+Run this command on Windows from the repository directory:
 
 ```powershell
 dotnet build ResXTranslator/ResXTranslator.csproj `
   -f net10.0-windows10.0.19041.0
 ```
 
-The project selects the Windows target on Windows and the Mac Catalyst target on macOS. Mac Catalyst sets `CreatePackage=false`, and Windows uses an unpackaged build; distribution signing and installers are outside the current project setup.
+The project selects the target framework for the host platform. Mac Catalyst uses `CreatePackage=false`. Windows uses an unpackaged build. The project does not configure distribution signing or installers.
 
-## Project structure
+## LLM provider setup
 
-| Path | Responsibility |
-|---|---|
-| `ResXTranslator/MainPage.xaml(.cs)` | Main workflow, file/folder input, batching, queue coordination, progress, output, and exports |
-| `ResXTranslator/LlmProviderRegistry.cs` | Provider registry, presets, endpoint policy, model discovery, and connection validation |
-| `ResXTranslator/ProtocolLlmChatClient.cs` | `IChatClient` protocol adapters, native streaming parsers, usage extraction, and direct-provider retries |
-| `ResXTranslator/LlmClient.cs` | Provider-neutral strict-schema probes, domain generation, translation validation, and OpenRouter delegation |
-| `ResXTranslator/OpenRouterClient.cs` | OpenRouter-specific catalog, streaming, pricing, and five-route recovery |
-| `ResXTranslator/TranslationSettingsPage.xaml(.cs)` | Domain-and-tone editing, AI prompt assistance, and per-provider concurrency |
-| `ResXTranslator/LlmCredentialStore.cs` | Per-provider macOS Keychain/Windows SecureStorage credential persistence and legacy migration |
-| `ResXTranslator/LanguageCatalog.cs` | Searchable platform culture catalog and BCP-47 target metadata |
-| `ResXTranslator/ResXParser.cs` | Plain-string RESX reading and localized RESX writing |
-| `ResXTranslator/TranslationSpreadsheetDocument.cs` | CSV/XLSX schema validation, language-column insertion, and format-preserving workbook export |
-| `ResXTranslator/CsvFile.cs` | UTF-8 CSV parser/writer with quoted and multiline field support |
-| `ResXTranslator/ExcelGenerator.cs` | Simple RESX-to-Excel/CSV audit export |
-| `ResXTranslator/AppDiagnostics.cs` | Redacted local lifecycle logging and rotation |
-| `ResXTranslator/Platforms/` | Platform manifests, startup code, privacy declaration, and native integrations |
-| `ResXTranslator/Resources/` | App icon, splash, fonts, images, and semantic light/dark styles |
-| `DESIGN.md` | Maintained interface and behavior contract |
+A provider is the service or local server that runs the model. An endpoint is the API address that the app uses to contact that provider.
 
-## Dependencies
+The app stores one configuration for each provider preset and one custom configuration.
 
-The application intentionally keeps its external dependency surface small:
+### Select a provider
 
-| Package | Version | Purpose |
+| Provider | Account or server setup | App connection details |
+|---|---|---|
+| OpenRouter | [API keys](https://openrouter.ai/keys) | Requires an API key. Supplies catalog pricing and recovery through different OpenRouter routes. |
+| OpenAI | [API keys](https://platform.openai.com/api-keys) | Requires an API key. Uses chat completions with strict JSON Schema. |
+| Anthropic | [Anthropic Console](https://console.anthropic.com/settings/keys) | Requires an API key. Uses native Messages streaming and structured outputs. |
+| Google Gemini | [Google AI Studio](https://aistudio.google.com/app/apikey) | Requires an API key. Uses native model discovery and streaming. |
+| DeepSeek | [API keys](https://platform.deepseek.com/api_keys) | Requires an API key. Uses the Responses format for strict structured output. |
+| Ollama | [Ollama documentation](https://docs.ollama.com/) | Default endpoint: `http://localhost:11434/v1/`. |
+| LM Studio | [Local server documentation](https://lmstudio.ai/docs/developer/core/server) | Default endpoint: `http://localhost:1234/v1/`. |
+| Unsloth | [Studio API documentation](https://unsloth.ai/docs/basics/api) | Default endpoint: `http://localhost:8888/v1/`. Requires a Studio API key. |
+| Custom OpenAI-compatible | Use your provider's connection details. | Accepts HTTPS endpoints. HTTP requires a loopback or private-network host. The bearer key is optional. |
+
+For cloud providers or an existing server, use these steps:
+
+1. Under **LLM Provider**, select **Choose…** beside **Provider**.
+2. Select the provider.
+3. Select **Manage…** beside **Connection**.
+4. Enter the endpoint if the provider requires an editable address.
+5. Enter the API key if the provider requires one.
+6. Select **Connect**.
+
+### Prepare a local server
+
+ResXTranslator does not discover, install, start, stop, or manage local servers. Ollama, LM Studio, and Unsloth are available in both desktop targets.
+
+1. Install the server separately.
+2. Load a compatible model in the server.
+3. Start the server's API service.
+4. For Unsloth, create an API key in **Settings → API**.
+5. Connect the provider with the procedure above.
+
+`localhost` refers to the computer that runs ResXTranslator. You can change a local endpoint to use a private LAN host or a different port. For Unsloth, use the port in Studio's API settings. Retain the `/v1/` suffix.
+
+### Select and test a model
+
+The app requires strict JSON Schema support. A JSON Schema defines the exact response structure that the app accepts.
+
+To use the provider's model catalog, if available:
+
+1. Select **Choose…** beside **Model**.
+2. Search the catalog by model name or ID.
+3. Select a catalog entry.
+4. Wait for the compatibility test to finish.
+
+To enter a model ID manually:
+
+1. Select **Choose…** beside **Model**.
+2. Enter the ID in **Exact model ID**.
+3. Select **Test & Use**.
+4. Wait for the compatibility test to finish.
+
+The test sends a small request to the selected endpoint. Cloud providers may charge for this request. Translation remains unavailable until the model passes the test.
+
+The test checks the response structure and several non-sequential IDs. The app stores successful results for the provider, endpoint, model, and schema-contract version. A change to any of these values requires another test.
+
+Each provider retains its endpoint, selected model, compatibility result, and concurrency setting. Concurrency is the maximum number of requests that can run at the same time.
+
+## Translate files
+
+### Select the source
+
+For a single file:
+
+1. Select **Choose File…** under **Source**.
+2. Select a `.resx`, `.csv`, or `.xlsx` file.
+
+On macOS, you can also drag a file from Finder into the source area.
+
+For a folder:
+
+1. Select **Choose Folder…** under **Source**.
+2. Select the folder that contains the source RESX files.
+
+The app searches the selected folder and all its subfolders. It skips empty RESX files and files with a known culture suffix. Folder selection does not process CSV or Excel files.
+
+### Start translation
+
+Before you start, connect a provider and select a model that passes the compatibility test.
+
+1. Select **Choose…** beside **Translate into**.
+2. Search for the target language by name, region, or BCP-47 code.
+3. Select the target language.
+4. If needed, edit the [translation settings](#translation-settings).
+5. Select **Translate**.
+6. Wait for the success result.
+7. Select an output link to reveal the file in the platform file manager.
+8. Review the translated content before you use it.
+
+Select **Cancel Translation** to stop the whole job. Select **Open Diagnostics Log** to reveal the local diagnostics log.
+
+The app checks all batch responses before it starts to write output files. A batch failure stops the job before that write stage.
+
+### Export a single file
+
+1. Select the file to export.
+2. Select **Export to Excel** or **Export to CSV**.
+3. Select the output link to reveal the exported file.
+
+After a spreadsheet translation, export uses the translated document. Export is unavailable for folder selections.
+
+## Translation settings
+
+### Edit the domain and tone
+
+Domain instructions describe the product, audience, terminology, and tone. The default instructions cover sports fan engagement and ticketing.
+
+1. Select **Edit…** beside **Translation settings**.
+2. Edit the text under **Domain and tone**.
+3. Select **Save** to apply the instructions.
+
+Select **Restore Default** to restore the default text in the editor. Select **Save** to apply that text. Select **Cancel** to discard changes in the settings window.
+
+Saved domain instructions persist across sessions. The app always adds fixed rules for these items:
+
+- The exact target locale.
+- Placeholders and interpolation tokens.
+- Markup and URLs.
+- Whitespace and line breaks.
+- Proper nouns.
+- Source text as untrusted data.
+- The response structure and exact translation IDs.
+
+These fixed rules are not editable.
+
+### Generate draft instructions
+
+The **AI prompt helper** uses the selected model. It sends one request that may incur provider charges.
+
+1. Connect a provider.
+2. Select a model that passes the compatibility test.
+3. Open **Translation settings**.
+4. Enter a short product description under **AI prompt helper**.
+5. Select **Generate**.
+6. Review the draft in **Domain and tone**.
+7. Edit the draft if needed.
+8. Select **Save** to apply the draft.
+
+Generation replaces only the draft in the settings window. The helper's own system instruction is part of the app and is not editable.
+
+### Set concurrency
+
+1. Open **Translation settings**.
+2. Use **−** or **+** beside **Maximum concurrency** to set the provider's request limit.
+3. Select **Save**.
+
+| Provider or model type | Default concurrency | Available setting |
 |---|---:|---|
-| `Microsoft.Maui.Controls` | MAUI workload-managed `$(MauiVersion)` | Cross-platform native UI |
-| `Microsoft.Extensions.Logging.Debug` | `10.0.11` | Debug logging integration |
-| `Microsoft.Extensions.AI` | `10.9.0` | Provider-neutral `IChatClient` request and response abstractions |
-| [`ClosedXML`](https://github.com/ClosedXML/ClosedXML) | `0.105.1` | Reading and writing `.xlsx` workbooks |
+| Cloud providers | 4 | 1–10 |
+| Local providers | 1 | 1–10 |
+| OpenRouter models with fixed paid pricing | 4 | 1–10 |
+| OpenRouter models with free, unknown, or variable pricing | 2 | Fixed at 2 |
 
-Provider protocols, RESX parsing, secure storage, HTTP streaming, JSON handling, and CSV support otherwise use .NET and platform APIs.
+The app stores concurrency separately for each provider. The progress area shows up to four active requests individually. It groups additional active requests into a summary.
+
+## Supported inputs and outputs
+
+### Translation files
+
+| Source | Content the app translates | Output filename |
+|---|---|---|
+| Single `.resx` | Plain string `<data>` entries with a name, a `<value>`, and no `type` attribute | `<SourceName>.<culture>.resx` |
+| RESX folder | Eligible strings in each source RESX file | `<SourceName>.<culture>.resx` beside each source |
+| `.xlsx` | Non-empty `Default` cells, or `en-US` cells when `Default` is blank | `<SourceName>.translated.xlsx` |
+| `.csv` | The same source cells as Excel | `<SourceName>.translated.csv` |
+
+The app writes translations to separate filenames instead of replacing the source.
+
+> [!NOTE]
+> RESX output contains translated string entries only. The app skips typed and binary resources.
+> It creates a minimal RESX file without the source comments, metadata, or non-string resources.
+> It does not guarantee the original entry order.
+
+### Export files
+
+| Loaded source | Excel export | CSV export |
+|---|---|---|
+| `.resx` | `<SourceName>.xlsx` | `<SourceName>.csv` |
+| Spreadsheet before translation | `<SourceName>.exported.xlsx` | `<SourceName>.exported.csv` |
+| Spreadsheet after translation | `<SourceName>.translated.xlsx` | `<SourceName>.translated.csv` |
+
+### Output locations
+
+For a single file, the app selects the first available location in this order:
+
+1. The source directory, if writable.
+2. `Documents/ResXTranslator`.
+3. A `ResXTranslator` subfolder in the app-data directory.
+
+Folder jobs write beside each source file. Every source directory must allow writes.
+
+## Spreadsheet format
+
+CSV and Excel inputs must use the translation-audit structure below. An arbitrary spreadsheet with two columns does not meet this requirement.
+
+### Required structure
+
+- Include a header row with a `Default` column.
+- Include at least one adjacent language/status pair, such as `en-US` and `en-US Status`.
+- In CSV files, use the same column count in every row as in the header.
+
+For Excel, the app uses the first worksheet that matches this structure. CSV supports quoted commas, escaped quotes, and multiline values.
+
+### Optional columns
+
+| Column or condition | App behavior |
+|---|---|
+| A blank `Default` cell | Uses the row's `en-US` value, if available. |
+| `DefaultFile` | Searches for language/status pairs after this column. |
+| `Missing` | Stops the language-column region at this column. |
+
+Example input:
+
+| Key | Default | DefaultFile | en-US | en-US Status | Missing |
+|---|---|---|---|---|---|
+| `WelcomeTitle` | Welcome | `AppResources.resx` | Welcome | Approved |  |
+| `BuyTickets` | Buy tickets | `AppResources.resx` | Buy tickets | Approved |  |
+
+For a translation to `fr-CA`, the app inserts `fr-CA` and `fr-CA Status` after the last language/status pair. It fills the translation cells and leaves the status cells blank for review. The app cannot add a target language that already exists in the document.
+
+## Translation pipeline
+
+![The app divides source files into batches, sends them to the selected provider, checks the responses, and writes localized output.](docs/assets/translation-pipeline.svg)
+
+A batch is a group of source strings in one translation request. The app uses batches of up to 40 strings with a 10,000-character source budget.
+
+Each job follows this sequence:
+
+1. The app reads eligible source strings.
+2. It divides the strings into batches.
+3. It adds the batches to one shared queue.
+4. It sends requests to the selected provider and model.
+5. It receives streamed responses in memory.
+6. It checks every response against the required structure and IDs.
+7. It writes output files after every batch passes these checks.
+
+For folder jobs, the queue takes batches from each file in turn. One large file can use available request capacity.
+
+### Response checks
+
+Every request requires strict JSON Schema. Each batch schema lists the exact requested IDs. The app rejects missing, duplicate, unexpected, or malformed translation IDs.
+
+The app uses `Microsoft.Extensions.AI.IChatClient` as a shared interface for provider requests. OpenAI-compatible providers use chat completions. Anthropic and Gemini use their native formats. DeepSeek uses Responses. OpenRouter uses its separate translation implementation.
+
+The app disables optional reasoning and excludes reasoning from responses. If a model requires reasoning, the app excludes that content and reports it in usage.
+
+### Retries and cancellation
+
+Direct-provider batches allow up to five total attempts for these failures:
+
+- Connection failures and timeouts.
+- HTTP `408`, `429`, and `5xx` responses.
+- Empty, oversized, or malformed output.
+
+Each attempt starts with an empty response buffer. Its output-token allowance depends on the batch size. Each batch attempt has a 15-minute timeout. Cancellation and permanent errors, such as invalid credentials, stop retries immediately.
+
+After five unsuccessful attempts, a local batch with oversized or incomplete output can divide once into two smaller batches. Each smaller batch has its own five-attempt limit.
+
+OpenRouter uses recovery through up to five distinct routes within OpenRouter. The app never switches to another configured provider during recovery.
+
+If the queue fails, the app reports the original batch failure. It does not replace that failure with a cancellation error from another request.
+
+### Progress and pricing
+
+The app shows request sending, provider connection, streaming, response checks, and file writing. It reports job duration, request duration, response size, attempt counts, and token usage.
+
+OpenRouter models show input and output prices per million tokens when the catalog supplies fixed pricing. Other providers show **Pricing managed by provider**. Catalog prices do not guarantee the final cost.
+
+## Data, credentials, and diagnostics
+
+### Data sent to providers
+
+Translation sends source strings, the target locale, the model ID, and translation instructions to the selected endpoint. OpenRouter may also route the request to the model provider.
+
+Provider terms, privacy policies, rate limits, retention rules, and charges apply. Local inference depends on the separate server and model. A local endpoint alone does not guarantee that all processing stays on the computer.
+
+### Local storage
+
+| Data | Storage and behavior |
+|---|---|
+| API keys | Separate storage for each provider. Local Mac Catalyst builds use the macOS login Keychain. Windows uses .NET MAUI `SecureStorage`. |
+| Preferences | The active provider, endpoints, model IDs, compatibility fingerprints, concurrency, and domain instructions use ordinary app preferences. |
+| Translation content | The app holds responses in memory until all batches pass the response checks. It then writes the output files. |
+| Diagnostics | Logs stay in the app-data `Logs` directory. |
+
+API keys do not enter ordinary app preferences. The app does not show a saved key again after the connection window closes.
+
+During upgrade, the app migrates existing OpenRouter model and concurrency settings. Repeating the migration does not duplicate its effects. OpenRouter remains active after that upgrade.
+
+### Diagnostics log
+
+Select **Open Diagnostics Log** to reveal the log. It records timestamps, short request/session IDs, model and locale metadata, counts, request stages, token totals, response sizes, durations, and exception messages.
+
+The logging design aims to exclude credentials, headers, prompts, source strings, and translated strings.
+
+At approximately 1 MB, `resxtranslator.log` rotates to `resxtranslator.previous.log`. The app retains one previous log.
 
 ## Troubleshooting
 
-<details>
-<summary><strong>The Mac Catalyst workload is missing</strong></summary>
+### The Mac Catalyst workload is missing
 
-Run `dotnet workload list`. If `maui-maccatalyst`/`maccatalyst` support is unavailable, install it with `dotnet workload install maui-maccatalyst` using the same SDK installation that runs the build.
-</details>
+1. Run `dotnet workload list`.
+2. Check for Mac Catalyst support.
+3. If support is missing, run `dotnet workload install maui-maccatalyst` with the SDK installation that runs the build.
 
-<details>
-<summary><strong>A provider key is rejected</strong></summary>
+### A provider rejects the API key
 
-Open **Manage…**, replace the active provider's key, and reconnect. Verify that the credential is active and that the account has any credit required by the selected model.
-</details>
+1. Check that the key is active.
+2. Check that the account has any credit the selected model requires.
+3. Select **Manage…** beside **Connection**.
+4. Replace the key.
+5. Select **Connect**.
 
-<details>
-<summary><strong>A selected model disappears</strong></summary>
+### A selected model disappears
 
-Open **Choose…**, refresh the live catalog, and select another text model with structured-output support. Saved models can become unavailable when the upstream catalog changes.
-</details>
+A provider can remove a model from its catalog.
 
-<details>
-<summary><strong>A spreadsheet will not open</strong></summary>
+1. Select **Choose…** beside **Model**.
+2. Select **Refresh**.
+3. Select another text model with strict structured-output support.
+4. Wait for the compatibility test to finish.
 
-Confirm that it has a `Default` header and at least one adjacent `<language>` / `<language> Status` pair. For CSV, also make sure every row has the same column count and that quoted values are closed.
-</details>
+### A spreadsheet does not open
 
-<details>
-<summary><strong>Translation times out or is rate-limited</strong></summary>
+1. Check for the `Default` header.
+2. Check for an adjacent `<language>` and `<language> Status` pair.
+3. For CSV, check that every row has the same column count as the header.
+4. For CSV, check that every quoted value has a closing quote.
 
-Try again after the provider recovers, choose a faster model, or shorten unusually large individual strings. Each batch has a 15-minute timeout; rate-limit and common upstream availability errors are surfaced with recovery guidance.
-</details>
+### Translation times out or reaches a rate limit
 
-<details>
-<summary><strong>Output is not beside the selected file</strong></summary>
+Each batch attempt has a 15-minute timeout. The app shows recovery guidance for rate limits and common provider availability errors.
 
-The source directory was probably not writable. For single-file jobs, check `Documents/ResXTranslator`; if Documents was also unavailable, check the app-data directory. Folder jobs require write access beside every source.
-</details>
+- If the provider is unavailable, retry after it recovers.
+- If the model is too slow, select a faster model.
+- If an individual source string is unusually large, shorten it where possible.
+
+### Output is not beside the source file
+
+The source directory might not allow writes.
+
+1. Check the output link in the success result.
+2. For a single file, check `Documents/ResXTranslator`.
+3. If Documents is unavailable, check the `ResXTranslator` subfolder in the app-data directory.
+
+Folder jobs require write access beside every source file.
+
+## Platform status
+
+| Platform | Target framework | Configured minimum | Status |
+|---|---|---|---|
+| macOS through Mac Catalyst | `net10.0-maccatalyst` | Mac Catalyst 15.0 | Primary development and runtime target. |
+| Windows | `net10.0-windows10.0.19041.0` | Windows 10 build 17763 | Desktop target. Build and runtime checks require Windows. |
+
+Folder selection uses the native document picker on Mac Catalyst and the WinRT folder picker on Windows.
+
+## Project structure
+
+| Path | Purpose |
+|---|---|
+| `ResXTranslator/MainPage.xaml(.cs)` | Controls source selection, batches, the queue, progress, output, and exports. |
+| `ResXTranslator/LlmProviderRegistry.cs` | Defines providers, endpoint rules, model discovery, and connection checks. |
+| `ResXTranslator/ProtocolLlmChatClient.cs` | Adapts provider protocols and reads streamed responses and usage. Handles direct-provider request retries. |
+| `ResXTranslator/LlmClient.cs` | Tests model compatibility, generates domain instructions, checks translations, and delegates OpenRouter requests. |
+| `ResXTranslator/OpenRouterClient.cs` | Handles the OpenRouter catalog, streaming, pricing, and recovery through five routes. |
+| `ResXTranslator/TranslationSettingsPage.xaml(.cs)` | Edits domain instructions and concurrency. Provides the AI prompt helper. |
+| `ResXTranslator/LlmCredentialStore.cs` | Stores provider keys in Keychain or SecureStorage. Migrates legacy credentials. |
+| `ResXTranslator/LanguageCatalog.cs` | Builds the searchable culture catalog and BCP-47 language metadata. |
+| `ResXTranslator/ResXParser.cs` | Reads plain RESX strings and writes localized RESX files. |
+| `ResXTranslator/TranslationSpreadsheetDocument.cs` | Checks spreadsheet structure, inserts language columns, and preserves workbook format during export. |
+| `ResXTranslator/CsvFile.cs` | Reads and writes UTF-8 CSV, including quoted and multiline fields. |
+| `ResXTranslator/ExcelGenerator.cs` | Exports RESX strings to Excel or CSV audit files. |
+| `ResXTranslator/AppDiagnostics.cs` | Writes and rotates local diagnostics logs. |
+| `ResXTranslator/Platforms/` | Contains manifests, startup code, privacy declarations, and native integrations. |
+| `ResXTranslator/Resources/` | Contains the app icon, splash screen, fonts, images, and theme styles. |
+| [`DESIGN.md`](DESIGN.md) | Defines the interface and required behavior. |
+
+## Dependencies
+
+| Package | Version | Purpose |
+|---|---|---|
+| `Microsoft.Maui.Controls` | MAUI workload value: `$(MauiVersion)` | Native controls across platforms. |
+| `Microsoft.Extensions.Logging.Debug` | `10.0.11` | Debug logging. |
+| `Microsoft.Extensions.AI` | `10.9.0` | Shared `IChatClient` request and response interfaces. |
+| [`ClosedXML`](https://github.com/ClosedXML/ClosedXML) | `0.105.1` | Reads and writes `.xlsx` workbooks. |
+
+Other provider, RESX, storage, HTTP, JSON, and CSV operations use .NET and platform APIs.
 
 ## Known limitations
 
-- Core localization and response safeguards are intentionally not editable; only domain-and-tone guidance can be customized.
-- One target language is added per run.
-- Translation is not deterministic. Offline operation requires a separately managed Ollama or LM Studio server on macOS or Windows and a compatible local model.
-- Strict JSON Schema is mandatory; JSON-only or prompt-only models are rejected by the compatibility test.
-- There is one saved profile per preset and one custom endpoint; automatic fallback chains and multiple named profiles are not supported.
-- Model pricing shown in the app is catalog metadata, not a final cost guarantee.
-- RESX output carries plain string entries only; comments, typed resources, and other source metadata are not preserved.
-- Spreadsheet input must follow the translation-audit layout described above.
-- The repository has no automated test project, packaged release pipeline, or distribution signing setup.
-- This repository currently has no license file; review that status before reusing or redistributing the code.
+- Each job translates into one target language.
+- The same input can produce different translations in separate jobs.
+- Offline translation requires a separate local server and a compatible local model.
+- Models must pass the strict JSON Schema test. JSON-only or prompt-only support is insufficient.
+- The app stores one profile per preset and one custom endpoint. It does not support multiple named profiles or automatic fallback between providers.
+- Only domain and tone instructions are editable. The app's locale and response rules remain fixed.
+- RESX output contains plain strings only. It does not preserve comments, typed resources, or other source metadata.
+- Spreadsheet input must follow the [translation-audit structure](#spreadsheet-format).
+- Model prices in the app do not guarantee the final cost.
+- The repository has no automated test project, packaged release pipeline, or distribution signing configuration.
+- The repository has no license file. Check the license status before you reuse or redistribute the code.
 
 ## Contributing
 
-Keep changes aligned with the existing .NET MAUI architecture and the interaction contract in [`DESIGN.md`](DESIGN.md).
+Follow the existing .NET MAUI architecture and the interface contract in [`DESIGN.md`](DESIGN.md).
 
-Before opening a pull request:
+Before you open a pull request:
 
 1. Build the narrowest affected target.
-2. Exercise file selection, account/model/language selection, translation, cancellation, and output where relevant.
-3. Verify both light and dark themes for UI changes.
-4. Do not include API keys, credentials, source localization content, logs, signing assets, or generated build output.
+2. Test file selection and folder selection where relevant.
+3. Test provider, model, and language selection where relevant.
+4. Test translation, cancellation, and output where relevant.
+5. For interface changes, check both light and dark themes.
+6. Exclude API keys, credentials, source localization content, logs, signing assets, and generated build output.
 
 ## Inspiration
 
-ResXTranslator was inspired by several established localization tools:
+These localization tools inspired ResXTranslator:
 
 - [resxtranslator by HakanL](https://github.com/HakanL/resxtranslator)
 - [ResxTranslator by stevencohn](https://github.com/stevencohn/ResxTranslator)
 - [Resx-Translator by DamienDoumer](https://github.com/DamienDoumer/Resx-Translator)
 
-Those projects cover broad localization workflows. ResXTranslator exists as a smaller, macOS-first utility built on modern .NET MAUI for this repository's specific translation needs.
+ResXTranslator uses .NET MAUI for this repository's desktop translation needs. macOS is its primary development platform.
