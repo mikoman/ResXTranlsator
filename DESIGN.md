@@ -2,11 +2,36 @@
 
 ## Direction
 
-ResXTranslator is a compact native desktop utility, not a dashboard or a web form. Its visual language uses semantic system-like backgrounds, inset row cards, hairline separators, native platform symbols, restrained system typography, and one violet primary action. Mac Catalyst and Windows use a roomier `720×680` working size so translation progress remains visible without routine scrolling; unusually long content and focused setup tasks still scroll inside the window.
+ResXTranslator has one engine and two native interfaces.
+
+- **macOS** uses the Prism Workbench. The section below is its contract. The full plan is in [docs/design/macos-prism-workbench.md](docs/design/macos-prism-workbench.md).
+- **Windows** uses the compact form. The sections from “Windows direction” describe it.
+
+Both interfaces use `TranslationWorkspace`. Do not add translation, connection, or file logic to an interface.
+
+## macOS: Prism Workbench
+
+The window shows a translation as light that crosses a glass lens. Warm light is the source. Cool light is the translation. Each part of the scene reports a real state.
+
+- **Color has one meaning.** Warm (coral to amber) is the source. Cool (mint to blue to violet) is the translation. Indigo is the engine and the main action. Amber on a cool strand is a retry. `Prism.cs` holds every value.
+- **Color is never the only signal.** Each state also has text. Text keeps a contrast of at least 4.5:1.
+- **Glass is for controls.** The toolbar, the capsule, and the buttons on the empty screen use Liquid Glass. The table, fields, and lists do not.
+- **The capsule holds one thing.** It shows the next step, the progress, or the result. Do not add a second main action elsewhere.
+- **The table shows the work.** A translation appears in the row of its source string. Translations stay until the source or language changes, or a new run starts.
+- **The inspector follows the phase.** It shows settings, then active requests, then the run summary. Text that is not saved stays when another setting changes.
+- **Motion reports a change.** Use the helpers in `Motion.cs`. Each helper has a Reduce Motion version. No effect blocks input.
+- **The scene rests.** It stops when nothing changes or when another window is in front.
+- **Every toolbar item has a menu command.** Menu commands are not available while a panel is open, except the pane and log commands.
+- **Use `WellField` for text input.** The system field paints a second background on the Mac.
+- **Guard newer APIs.** The minimum is Mac Catalyst 15. Liquid Glass and the inspector column need version 26.
+
+## Windows direction
+
+The Windows interface is a compact native desktop utility, not a dashboard or a web form. Its visual language uses semantic system-like backgrounds, inset row cards, hairline separators, native platform symbols, restrained system typography, and one violet primary action. Windows uses a roomier `720×680` working size so translation progress remains visible without routine scrolling; unusually long content and focused setup tasks still scroll inside the window.
 
 The main-page story is source → LLM provider → connection → tested model → target language → Translate → progress/result. Provider selection, credential/endpoint management, model search/testing, translation settings, and world-language search remain separate modal sheets so configuration complexity does not clutter the primary workflow.
 
-## Visual rules
+## Windows visual rules
 
 - Use the semantic light/dark tokens in `Resources/Styles/Colors.xaml`; small light-theme secondary and error text must maintain at least 4.5:1 contrast.
 - Reserve the violet fill for the primary action. Plain violet actions handle choosing, managing, refreshing, and revealing.
@@ -32,6 +57,6 @@ The main-page story is source → LLM provider → connection → tested model �
 
 ## Runtime evidence and asset provenance
 
-The original bounded finish review used cropped screenshots from a locally built, ad-hoc-signed Mac Catalyst Debug app on 1 September 2026. Those captures predate multi-provider and Windows support and are not shipping assets or repository content. Windows requires separate build and runtime validation on a Windows host.
+The original bounded finish review used cropped screenshots from a locally built, ad-hoc-signed Mac Catalyst Debug app on 1 September 2026. Those captures predate multi-provider support, Windows support, and the Prism Workbench, and are not shipping assets or repository content. Windows requires separate build and runtime validation on a Windows host.
 
-The app icon, splash mark, and README mark share a custom localization-prism identity: two structured message sheets cross from source to target around a transformation spark. The production artwork is deterministic SVG, uses the same deep-indigo foundation as the interface, and avoids platform- or provider-specific branding. The runtime interface is rendered from XAML, semantic colors, native controls, and SF Symbols.
+The app icon, splash mark, and README mark share a custom localization-prism identity: warm light enters a glass prism, crosses a transformation spark, and leaves as cool light. It matches the light scene of the macOS workbench. The production artwork is deterministic SVG on a deep-indigo ground, and it avoids platform- or provider-specific branding. Do not use SVG filters in this artwork, because the MAUI icon tool cannot render them. Use gradients and stacked layers for glow. On macOS, the `UseFullSizeMacIcon` build target makes the asset catalog use the 1024-pixel image, so the Dock icon stays sharp. The Windows interface is rendered from XAML, semantic colors, native controls, and platform symbols. The macOS interface is rendered from UIKit, one Metal shader, and SF Symbols.

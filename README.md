@@ -23,6 +23,7 @@
 - [What the app does](#what-the-app-does)
 - [Build and run](#build-and-run)
 - [LLM provider setup](#llm-provider-setup)
+- [The macOS window](#the-macos-window)
 - [Translate files](#translate-files)
 - [Translation settings](#translation-settings)
 - [Supported inputs and outputs](#supported-inputs-and-outputs)
@@ -48,10 +49,13 @@ ResXTranslator is a native .NET MAUI desktop app for macOS and Windows. It uses 
 - Use neutral languages, regional variants, or script variants from the platform's culture catalog.
 - Export a single file to Excel or CSV.
 - Monitor request progress, elapsed time, retries, and token usage.
+- On macOS, see the source strings and their translations in one live table.
 
 The language catalog uses BCP-47 codes to identify languages and their variants. Examples include `fr-CA`, `en-SG`, and `sr-Latn`.
 
-The app supports light and dark themes. Progress animations respect the platform's Reduce Motion setting. macOS also supports file selection through Finder drag and drop.
+The app supports light and dark themes. Progress animations respect the platform's Reduce Motion setting. macOS also supports Finder drag and drop for files and folders.
+
+The two platforms have different windows. The step-by-step procedures in this document use the Windows labels. [The macOS window](#the-macos-window) lists the matching place on the Mac.
 
 ## Build and run
 
@@ -95,13 +99,13 @@ dotnet workload list
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/mikoman/ResXTranlsatorMaui.git
+   git clone https://github.com/mikoman/ResXTranlsator.git
    ```
 
 2. Change to the repository directory:
 
    ```bash
-   cd ResXTranlsatorMaui
+   cd ResXTranlsator
    ```
 
 3. Restore the project dependencies:
@@ -125,6 +129,14 @@ To build and start the app, run:
 dotnet build ResXTranslator/ResXTranslator.csproj \
   -f net10.0-maccatalyst \
   -t:Run
+```
+
+The build can stop with an error that contains “requires Xcode”. Your Xcode version then differs from the version that the workload expects. Update the workload, or add this switch:
+
+```bash
+dotnet build ResXTranslator/ResXTranslator.csproj \
+  -f net10.0-maccatalyst \
+  -p:ValidateXcodeVersion=false
 ```
 
 Debug builds use the current Mac's architecture by default. For example, Apple silicon uses `maccatalyst-arm64`. The build writes the app bundle below this path:
@@ -209,6 +221,30 @@ The test checks the response structure and several non-sequential IDs. The app s
 
 Each provider retains its endpoint, selected model, compatibility result, and concurrency setting. Concurrency is the maximum number of requests that can run at the same time.
 
+## The macOS window
+
+![The macOS window during a translation. The table shows each string, and the glass capsule shows the progress.](docs/design/images/running-dark.jpg)
+
+| Task | Where it is on the Mac | Keys |
+|---|---|---|
+| Open a file or a folder | Drop it on the window, or use **+** in the toolbar | ⌘O, ⇧⌘O |
+| Connect a provider and select a model | Select the **Engine** card in the inspector | ⌘, |
+| Enter an exact model ID | Enter it in the model search field of the engine panel | |
+| Select the target language | Select the name on the right of the light scene | ⌘L |
+| Change the domain and tone | Edit the text in the inspector, then select **Save** | |
+| Generate draft instructions | Enter a description in the inspector, then select **Draft** | |
+| Set concurrency | Use **Parallel requests** in the inspector | |
+| Start and stop | Use the glass capsule at the bottom | ⌘R, ⌘. |
+| Export | Use the share menu in the toolbar | ⌘E, ⇧⌘E |
+| Show a saved file | Select it in the sidebar, or select **Show in Finder** | |
+| Open the diagnostics log | Select **Help → Open Diagnostics Log** | |
+| Show or hide the sidebar | Select **View → Show or Hide Sidebar** | ⌃⌘S |
+| Show or hide the inspector | Select **View → Show or Hide Inspector** | ⌥⌘I |
+
+The capsule always shows the next step that the translation needs. After a run, the translations stay in the table until you change the source or the language, or start another run.
+
+The design plan is in [docs/design/macos-prism-workbench.md](docs/design/macos-prism-workbench.md).
+
 ## Translate files
 
 ### Select the source
@@ -218,7 +254,7 @@ For a single file:
 1. Select **Choose File…** under **Source**.
 2. Select a `.resx`, `.csv`, or `.xlsx` file.
 
-On macOS, you can also drag a file from Finder into the source area.
+On macOS, you can also drag a file or a folder from Finder into the window. The output goes beside the original.
 
 For a folder:
 
@@ -304,7 +340,7 @@ Generation replaces only the draft in the settings window. The helper's own syst
 | OpenRouter models with fixed paid pricing | 4 | 1–10 |
 | OpenRouter models with free, unknown, or variable pricing | 2 | Fixed at 2 |
 
-The app stores concurrency separately for each provider. The progress area shows up to four active requests individually. It groups additional active requests into a summary.
+The app stores concurrency separately for each provider. On Windows, the progress area shows up to four active requests and a count of the others. On macOS, the activity list shows every active request.
 
 ## Supported inputs and outputs
 
@@ -505,18 +541,23 @@ Folder jobs require write access beside every source file.
 | macOS through Mac Catalyst | `net10.0-maccatalyst` | Mac Catalyst 15.0 | Primary development and runtime target. |
 | Windows | `net10.0-windows10.0.19041.0` | Windows 10 build 17763 | Desktop target. Build and runtime checks require Windows. |
 
+The macOS window uses the system glass effect on macOS 26 and later. Earlier versions use standard system materials instead. Runtime checks for this window cover macOS 27.2 only.
+
 Folder selection uses the native document picker on Mac Catalyst and the WinRT folder picker on Windows.
 
 ## Project structure
 
 | Path | Purpose |
 |---|---|
-| `ResXTranslator/MainPage.xaml(.cs)` | Controls source selection, batches, the queue, progress, output, and exports. |
+| `ResXTranslator/TranslationWorkspace.cs` | Controls source loading, batches, the queue, progress, output, and exports for both interfaces. |
+| `ResXTranslator/MainPage.xaml(.cs)` | Shows the main page of the Windows interface. |
+| `ResXTranslator/Platforms/MacCatalyst/Workbench/` | Shows the macOS interface. |
 | `ResXTranslator/LlmProviderRegistry.cs` | Defines providers, endpoint rules, model discovery, and connection checks. |
 | `ResXTranslator/ProtocolLlmChatClient.cs` | Adapts provider protocols and reads streamed responses and usage. Handles direct-provider request retries. |
 | `ResXTranslator/LlmClient.cs` | Tests model compatibility, generates domain instructions, checks translations, and delegates OpenRouter requests. |
 | `ResXTranslator/OpenRouterClient.cs` | Handles the OpenRouter catalog, streaming, pricing, and recovery through five routes. |
-| `ResXTranslator/TranslationSettingsPage.xaml(.cs)` | Edits domain instructions and concurrency. Provides the AI prompt helper. |
+| `ResXTranslator/LlmProviderPage`, `LlmConnectionPage`, `LlmModelPage`, `LanguageSelectionPage` | Select the provider, connection, model, and language on Windows. |
+| `ResXTranslator/TranslationSettingsPage.xaml(.cs)` | Edits domain instructions and concurrency on Windows. Provides the AI prompt helper. |
 | `ResXTranslator/LlmCredentialStore.cs` | Stores provider keys in Keychain or SecureStorage. Migrates legacy credentials. |
 | `ResXTranslator/LanguageCatalog.cs` | Builds the searchable culture catalog and BCP-47 language metadata. |
 | `ResXTranslator/ResXParser.cs` | Reads plain RESX strings and writes localized RESX files. |
@@ -527,6 +568,7 @@ Folder selection uses the native document picker on Mac Catalyst and the WinRT f
 | `ResXTranslator/Platforms/` | Contains manifests, startup code, privacy declarations, and native integrations. |
 | `ResXTranslator/Resources/` | Contains the app icon, splash screen, fonts, images, and theme styles. |
 | [`DESIGN.md`](DESIGN.md) | Defines the interface and required behavior. |
+| [`docs/design/`](docs/design/) | Contains the macOS design plan, an interactive prototype, and pictures of the app. |
 
 ## Dependencies
 
