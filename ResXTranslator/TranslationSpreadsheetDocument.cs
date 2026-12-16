@@ -66,6 +66,15 @@ public sealed class TranslationSpreadsheetDocument : IDisposable
         return rows;
     }
 
+    /// <summary>The name in the first column, or the row number when no name exists.</summary>
+    public string GetRowLabel(int rowNumber)
+    {
+        var hasNameColumn = !string.Equals(GetHeader(1), DefaultHeader, StringComparison.OrdinalIgnoreCase);
+        var name = hasNameColumn ? GetCellValue(rowNumber, 1).Trim() : string.Empty;
+
+        return name.Length > 0 ? name : $"Row {rowNumber}";
+    }
+
     public void AddLanguage(
         string languageHeader,
         IReadOnlyDictionary<int, string> translatedValues)

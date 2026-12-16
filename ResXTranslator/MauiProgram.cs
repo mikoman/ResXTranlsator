@@ -24,10 +24,14 @@ public static class MauiProgram
 		builder.Services.AddSingleton<OpenRouterClient>();
 		builder.Services.AddSingleton<LlmProviderRegistry>();
 		builder.Services.AddSingleton<LlmClient>();
+		builder.Services.AddSingleton<TranslationWorkspace>();
+#if MACCATALYST
+		builder.Services.AddSingleton<Workbench.WorkbenchPage>();
+#else
 		builder.Services.AddSingleton(serviceProvider => new MainPage(
-			serviceProvider.GetRequiredService<LlmClient>(),
-			serviceProvider.GetRequiredService<LlmProviderRegistry>()));
+			serviceProvider.GetRequiredService<TranslationWorkspace>()));
 		builder.Services.AddSingleton<AppShell>();
+#endif
 
 		CustomizeHandlers();
 

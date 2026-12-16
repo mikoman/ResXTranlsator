@@ -20,10 +20,17 @@ namespace ResXTranslator.Controls;
 /// </remarks>
 static class WindowGeometry
 {
+#if MACCATALYST
+    public const double PreferredWidth = 1240;
+    public const double PreferredHeight = 800;
+    public const double MinimumWidth = 980;
+    public const double MinimumHeight = 620;
+#else
     public const double PreferredWidth = 720;
     public const double PreferredHeight = 680;
     public const double MinimumWidth = 660;
     public const double MinimumHeight = 560;
+#endif
 
     /// <summary>Delay for the request that outlives macOS's own frame restoration.</summary>
     static readonly TimeSpan SettleDelay = TimeSpan.FromMilliseconds(450);
