@@ -1,10 +1,134 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg width="456" height="456" viewBox="0 0 456 456" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="background" x1="72" y1="42" x2="384" y2="414" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#30227A"/>
-      <stop offset="1" stop-color="#12103F"/>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="456" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#141030"/>
+      <stop offset="1" stop-color="#1E1A3C"/>
     </linearGradient>
+    <radialGradient id="halo" cx="228" cy="228" r="250" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6A55F0" stop-opacity="0.9"/>
+      <stop offset="0.5" stop-color="#5B48DC" stop-opacity="0.62"/>
+      <stop offset="0.75" stop-color="#5140CC" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#4A3AC0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="source" x1="0" y1="150" x2="0" y2="312" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF4F78"/>
+      <stop offset="1" stop-color="#FFB31A"/>
+    </linearGradient>
+    <linearGradient id="target" x1="0" y1="138" x2="0" y2="306" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#36E5AF"/>
+      <stop offset="0.6" stop-color="#2AA7FF"/>
+      <stop offset="1" stop-color="#7D6BFF"/>
+    </linearGradient>
+    <radialGradient id="coral" cx="0" cy="0" r="1" gradientTransform="translate(-30 172) scale(220 150)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF4F78" stop-opacity="0.66"/>
+      <stop offset="0.167" stop-color="#FF4F78" stop-opacity="0.583"/>
+      <stop offset="0.333" stop-color="#FF4F78" stop-opacity="0.401"/>
+      <stop offset="0.5" stop-color="#FF4F78" stop-opacity="0.214"/>
+      <stop offset="0.667" stop-color="#FF4F78" stop-opacity="0.086"/>
+      <stop offset="0.833" stop-color="#FF4F78" stop-opacity="0.023"/>
+      <stop offset="1" stop-color="#FF4F78" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="amber" cx="0" cy="0" r="1" gradientTransform="translate(-30 296) scale(220 140)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFA51A" stop-opacity="0.6"/>
+      <stop offset="0.167" stop-color="#FFA51A" stop-opacity="0.53"/>
+      <stop offset="0.333" stop-color="#FFA51A" stop-opacity="0.365"/>
+      <stop offset="0.5" stop-color="#FFA51A" stop-opacity="0.194"/>
+      <stop offset="0.667" stop-color="#FFA51A" stop-opacity="0.078"/>
+      <stop offset="0.833" stop-color="#FFA51A" stop-opacity="0.021"/>
+      <stop offset="1" stop-color="#FFA51A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="mint" cx="0" cy="0" r="1" gradientTransform="translate(486 156) scale(220 150)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2FDDB0" stop-opacity="0.64"/>
+      <stop offset="0.167" stop-color="#2FDDB0" stop-opacity="0.565"/>
+      <stop offset="0.333" stop-color="#2FDDB0" stop-opacity="0.389"/>
+      <stop offset="0.5" stop-color="#2FDDB0" stop-opacity="0.207"/>
+      <stop offset="0.667" stop-color="#2FDDB0" stop-opacity="0.083"/>
+      <stop offset="0.833" stop-color="#2FDDB0" stop-opacity="0.022"/>
+      <stop offset="1" stop-color="#2FDDB0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blue" cx="0" cy="0" r="1" gradientTransform="translate(486 286) scale(220 140)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3F7BFF" stop-opacity="0.6"/>
+      <stop offset="0.167" stop-color="#3F7BFF" stop-opacity="0.53"/>
+      <stop offset="0.333" stop-color="#3F7BFF" stop-opacity="0.365"/>
+      <stop offset="0.5" stop-color="#3F7BFF" stop-opacity="0.194"/>
+      <stop offset="0.667" stop-color="#3F7BFF" stop-opacity="0.078"/>
+      <stop offset="0.833" stop-color="#3F7BFF" stop-opacity="0.021"/>
+      <stop offset="1" stop-color="#3F7BFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="flareSource" cx="0" cy="0" r="1" gradientTransform="translate(100 228) scale(66 34)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFC9B4" stop-opacity="0.85"/>
+      <stop offset="0.167" stop-color="#FFC9B4" stop-opacity="0.751"/>
+      <stop offset="0.333" stop-color="#FFC9B4" stop-opacity="0.517"/>
+      <stop offset="0.5" stop-color="#FFC9B4" stop-opacity="0.275"/>
+      <stop offset="0.667" stop-color="#FFC9B4" stop-opacity="0.111"/>
+      <stop offset="0.833" stop-color="#FFC9B4" stop-opacity="0.03"/>
+      <stop offset="1" stop-color="#FFC9B4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="flareTarget" cx="0" cy="0" r="1" gradientTransform="translate(356 226) scale(66 34)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#B0EEFF" stop-opacity="0.85"/>
+      <stop offset="0.167" stop-color="#B0EEFF" stop-opacity="0.751"/>
+      <stop offset="0.333" stop-color="#B0EEFF" stop-opacity="0.517"/>
+      <stop offset="0.5" stop-color="#B0EEFF" stop-opacity="0.275"/>
+      <stop offset="0.667" stop-color="#B0EEFF" stop-opacity="0.111"/>
+      <stop offset="0.833" stop-color="#B0EEFF" stop-opacity="0.03"/>
+      <stop offset="1" stop-color="#B0EEFF" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <rect width="456" height="456" fill="url(#background)"/>
+  <rect width="456" height="456" fill="url(#ground)"/>
+  <rect width="456" height="456" fill="url(#halo)"/>
+
+  <!-- The warm light of the source text enters on the left. The cool light of the translation leaves on the right. -->
+  <rect width="228" height="456" fill="url(#coral)"/>
+  <rect width="228" height="456" fill="url(#amber)"/>
+  <rect x="228" width="228" height="456" fill="url(#mint)"/>
+  <rect x="228" width="228" height="456" fill="url(#blue)"/>
+  <g fill="url(#source)" fill-opacity="0.12">
+    <path d="M120 211.2Q62 199.2 -22 146V318Q62 260.4 120 244.8Z"/>
+    <path d="M120 211.8Q62 200.4 -22 148V316Q62 259.2 120 244.2Z"/>
+    <path d="M120 212.4Q62 201.6 -22 150V314Q62 258 120 243.6Z"/>
+    <path d="M120 213Q62 202.8 -22 152V312Q62 256.8 120 243Z"/>
+    <path d="M120 213.6Q62 204 -22 154V310Q62 255.6 120 242.4Z"/>
+    <path d="M120 214.2Q62 205.2 -22 156V308Q62 254.4 120 241.8Z"/>
+    <path d="M120 214.8Q62 206.4 -22 158V306Q62 253.2 120 241.2Z"/>
+    <path d="M120 215.4Q62 207.6 -22 160V304Q62 252 120 240.6Z"/>
+    <path d="M120 216Q62 208.8 -22 162V302Q62 250.8 120 240Z"/>
+    <path d="M120 216.6Q62 210 -22 164V300Q62 249.6 120 239.4Z"/>
+    <path d="M120 217.2Q62 211.2 -22 166V298Q62 248.4 120 238.8Z"/>
+    <path d="M120 217.8Q62 212.4 -22 168V296Q62 247.2 120 238.2Z"/>
+    <path d="M120 218.4Q62 213.6 -22 170V294Q62 246 120 237.6Z"/>
+    <path d="M120 219Q62 214.8 -22 172V292Q62 244.8 120 237Z"/>
+  </g>
+  <g fill="url(#target)" fill-opacity="0.12">
+    <path d="M336 211.2Q394 196.8 478 134V306Q394 258 336 244.8Z"/>
+    <path d="M336 211.8Q394 198 478 136V304Q394 256.8 336 244.2Z"/>
+    <path d="M336 212.4Q394 199.2 478 138V302Q394 255.6 336 243.6Z"/>
+    <path d="M336 213Q394 200.4 478 140V300Q394 254.4 336 243Z"/>
+    <path d="M336 213.6Q394 201.6 478 142V298Q394 253.2 336 242.4Z"/>
+    <path d="M336 214.2Q394 202.8 478 144V296Q394 252 336 241.8Z"/>
+    <path d="M336 214.8Q394 204 478 146V294Q394 250.8 336 241.2Z"/>
+    <path d="M336 215.4Q394 205.2 478 148V292Q394 249.6 336 240.6Z"/>
+    <path d="M336 216Q394 206.4 478 150V290Q394 248.4 336 240Z"/>
+    <path d="M336 216.6Q394 207.6 478 152V288Q394 247.2 336 239.4Z"/>
+    <path d="M336 217.2Q394 208.8 478 154V286Q394 246 336 238.8Z"/>
+    <path d="M336 217.8Q394 210 478 156V284Q394 244.8 336 238.2Z"/>
+    <path d="M336 218.4Q394 211.2 478 158V282Q394 243.6 336 237.6Z"/>
+    <path d="M336 219Q394 212.4 478 160V280Q394 242.4 336 237Z"/>
+  </g>
+  <g fill="none" stroke-width="2.4">
+    <path d="M112 221Q54 216.48 -22 166" stroke="#FF6C86"/>
+    <path d="M112 223.8Q54 221.28 -22 192.4" stroke="#FF7D7A"/>
+    <path d="M112 226.6Q54 226.08 -22 218.8" stroke="#FF8E6E"/>
+    <path d="M112 229.4Q54 230.88 -22 245.2" stroke="#FFA062"/>
+    <path d="M112 232.2Q54 235.68 -22 271.6" stroke="#FFB156"/>
+    <path d="M112 235Q54 240.48 -22 298" stroke="#FFC24A"/>
+    <path d="M344 221Q402 215.04 478 154" stroke="#5CF0C4"/>
+    <path d="M344 223.8Q402 219.84 478 180.4" stroke="#5CE3D8"/>
+    <path d="M344 226.6Q402 224.64 478 206.8" stroke="#5CD5EB"/>
+    <path d="M344 229.4Q402 229.44 478 233.2" stroke="#5CC8FF"/>
+    <path d="M344 232.2Q402 234.24 478 259.6" stroke="#80B0FF"/>
+    <path d="M344 235Q402 239.04 478 286" stroke="#A498FF"/>
+  </g>
+  <ellipse cx="100" cy="228" rx="66" ry="34" fill="url(#flareSource)"/>
+  <ellipse cx="356" cy="226" rx="66" ry="34" fill="url(#flareTarget)"/>
 </svg>

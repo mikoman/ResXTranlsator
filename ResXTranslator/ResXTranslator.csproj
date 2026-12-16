@@ -68,4 +68,26 @@
 		<PackageReference Include="ClosedXML" Version="0.105.1" />
 	</ItemGroup>
 
+	<!--
+		MAUI writes iPad icon sizes for Mac Catalyst. macOS then enlarges a 167-pixel image, and the Dock icon is soft.
+		This target makes the asset catalog build every size from the 1024-pixel image that MAUI also writes.
+	-->
+	<Target Name="UseFullSizeMacIcon"
+			AfterTargets="ResizetizeImages"
+			Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">
+		<PropertyGroup>
+			<_MacIconSet>$(IntermediateOutputPath)resizetizer\r\Assets.xcassets\appicon.appiconset\</_MacIconSet>
+			<_MacIconContents>{"images":[{"idiom":"universal","platform":"ios","size":"1024x1024","filename":"appiconItunesArtwork.png"}],"info":{"version":1,"author":"xcode"}}</_MacIconContents>
+		</PropertyGroup>
+		<WriteLinesToFile File="$(_MacIconSet)Contents.json"
+						  Lines="$(_MacIconContents)"
+						  Overwrite="true"
+						  WriteOnlyWhenDifferent="true"
+						  Condition="Exists('$(_MacIconSet)appiconItunesArtwork.png')" />
+		<ItemGroup>
+			<_UnusedMacIcon Include="@(ImageAsset)" Condition="'%(Extension)' == '.png' And $([System.String]::Copy('%(Filename)').StartsWith('appicon')) And '%(Filename)' != 'appiconItunesArtwork'" />
+			<ImageAsset Remove="@(_UnusedMacIcon)" />
+		</ItemGroup>
+	</Target>
+
 </Project>

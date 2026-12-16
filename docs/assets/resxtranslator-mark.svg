@@ -1,34 +1,270 @@
 <svg width="456" height="456" viewBox="0 0 456 456" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="background" x1="72" y1="42" x2="384" y2="414" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#30227A"/>
-      <stop offset="1" stop-color="#12103F"/>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="456" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#141030"/>
+      <stop offset="1" stop-color="#1E1A3C"/>
     </linearGradient>
-    <linearGradient id="source" x1="72" y1="252" x2="274" y2="84" gradientUnits="userSpaceOnUse">
+    <radialGradient id="halo" cx="228" cy="228" r="250" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6A55F0" stop-opacity="0.9"/>
+      <stop offset="0.5" stop-color="#5B48DC" stop-opacity="0.62"/>
+      <stop offset="0.75" stop-color="#5140CC" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#4A3AC0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="source" x1="0" y1="150" x2="0" y2="312" gradientUnits="userSpaceOnUse">
       <stop stop-color="#FF4F78"/>
       <stop offset="1" stop-color="#FFB31A"/>
     </linearGradient>
-    <linearGradient id="target" x1="182" y1="372" x2="384" y2="204" gradientUnits="userSpaceOnUse">
+    <linearGradient id="target" x1="0" y1="138" x2="0" y2="306" gradientUnits="userSpaceOnUse">
       <stop stop-color="#36E5AF"/>
-      <stop offset="1" stop-color="#2AA7FF"/>
+      <stop offset="0.6" stop-color="#2AA7FF"/>
+      <stop offset="1" stop-color="#7D6BFF"/>
     </linearGradient>
+    <radialGradient id="coral" cx="0" cy="0" r="1" gradientTransform="translate(-30 172) scale(220 150)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF4F78" stop-opacity="0.66"/>
+      <stop offset="0.167" stop-color="#FF4F78" stop-opacity="0.583"/>
+      <stop offset="0.333" stop-color="#FF4F78" stop-opacity="0.401"/>
+      <stop offset="0.5" stop-color="#FF4F78" stop-opacity="0.214"/>
+      <stop offset="0.667" stop-color="#FF4F78" stop-opacity="0.086"/>
+      <stop offset="0.833" stop-color="#FF4F78" stop-opacity="0.023"/>
+      <stop offset="1" stop-color="#FF4F78" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="amber" cx="0" cy="0" r="1" gradientTransform="translate(-30 296) scale(220 140)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFA51A" stop-opacity="0.6"/>
+      <stop offset="0.167" stop-color="#FFA51A" stop-opacity="0.53"/>
+      <stop offset="0.333" stop-color="#FFA51A" stop-opacity="0.365"/>
+      <stop offset="0.5" stop-color="#FFA51A" stop-opacity="0.194"/>
+      <stop offset="0.667" stop-color="#FFA51A" stop-opacity="0.078"/>
+      <stop offset="0.833" stop-color="#FFA51A" stop-opacity="0.021"/>
+      <stop offset="1" stop-color="#FFA51A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="mint" cx="0" cy="0" r="1" gradientTransform="translate(486 156) scale(220 150)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2FDDB0" stop-opacity="0.64"/>
+      <stop offset="0.167" stop-color="#2FDDB0" stop-opacity="0.565"/>
+      <stop offset="0.333" stop-color="#2FDDB0" stop-opacity="0.389"/>
+      <stop offset="0.5" stop-color="#2FDDB0" stop-opacity="0.207"/>
+      <stop offset="0.667" stop-color="#2FDDB0" stop-opacity="0.083"/>
+      <stop offset="0.833" stop-color="#2FDDB0" stop-opacity="0.022"/>
+      <stop offset="1" stop-color="#2FDDB0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blue" cx="0" cy="0" r="1" gradientTransform="translate(486 286) scale(220 140)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3F7BFF" stop-opacity="0.6"/>
+      <stop offset="0.167" stop-color="#3F7BFF" stop-opacity="0.53"/>
+      <stop offset="0.333" stop-color="#3F7BFF" stop-opacity="0.365"/>
+      <stop offset="0.5" stop-color="#3F7BFF" stop-opacity="0.194"/>
+      <stop offset="0.667" stop-color="#3F7BFF" stop-opacity="0.078"/>
+      <stop offset="0.833" stop-color="#3F7BFF" stop-opacity="0.021"/>
+      <stop offset="1" stop-color="#3F7BFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="flareSource" cx="0" cy="0" r="1" gradientTransform="translate(100 228) scale(66 34)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFC9B4" stop-opacity="0.85"/>
+      <stop offset="0.167" stop-color="#FFC9B4" stop-opacity="0.751"/>
+      <stop offset="0.333" stop-color="#FFC9B4" stop-opacity="0.517"/>
+      <stop offset="0.5" stop-color="#FFC9B4" stop-opacity="0.275"/>
+      <stop offset="0.667" stop-color="#FFC9B4" stop-opacity="0.111"/>
+      <stop offset="0.833" stop-color="#FFC9B4" stop-opacity="0.03"/>
+      <stop offset="1" stop-color="#FFC9B4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="flareTarget" cx="0" cy="0" r="1" gradientTransform="translate(356 226) scale(66 34)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#B0EEFF" stop-opacity="0.85"/>
+      <stop offset="0.167" stop-color="#B0EEFF" stop-opacity="0.751"/>
+      <stop offset="0.333" stop-color="#B0EEFF" stop-opacity="0.517"/>
+      <stop offset="0.5" stop-color="#B0EEFF" stop-opacity="0.275"/>
+      <stop offset="0.667" stop-color="#B0EEFF" stop-opacity="0.111"/>
+      <stop offset="0.833" stop-color="#B0EEFF" stop-opacity="0.03"/>
+      <stop offset="1" stop-color="#B0EEFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="104" y1="104" x2="352" y2="352" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5B44D6"/>
+      <stop offset="0.5" stop-color="#3F2EB0"/>
+      <stop offset="1" stop-color="#140F4C"/>
+    </linearGradient>
+    <radialGradient id="lamp" cx="228" cy="228" r="112" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9486FF"/>
+      <stop offset="0.45" stop-color="#6C5CFF" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#5A4CFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bent" x1="104" y1="236" x2="352" y2="220" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF8C92"/>
+      <stop offset="0.3" stop-color="#E893B8"/>
+      <stop offset="0.62" stop-color="#8A86E6"/>
+      <stop offset="1" stop-color="#46BFEA"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="104" y1="104" x2="352" y2="352" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="0.5" stop-color="#E9DDFF" stop-opacity="0.72"/>
+      <stop offset="1" stop-color="#CFE2FF" stop-opacity="0.6"/>
+    </linearGradient>
+    <radialGradient id="pinchSource" cx="0" cy="0" r="1" gradientTransform="translate(104 228) scale(58 72)" gradientUnits="userSpaceOnUse">
+      <stop offset="0.12" stop-color="#FF8FC4" stop-opacity="0.95"/>
+      <stop offset="0.267" stop-color="#FF8FC4" stop-opacity="0.839"/>
+      <stop offset="0.413" stop-color="#FF8FC4" stop-opacity="0.577"/>
+      <stop offset="0.56" stop-color="#FF8FC4" stop-opacity="0.308"/>
+      <stop offset="0.707" stop-color="#FF8FC4" stop-opacity="0.124"/>
+      <stop offset="0.853" stop-color="#FF8FC4" stop-opacity="0.033"/>
+      <stop offset="1" stop-color="#FF8FC4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pinchTarget" cx="0" cy="0" r="1" gradientTransform="translate(352 226) scale(58 72)" gradientUnits="userSpaceOnUse">
+      <stop offset="0.12" stop-color="#52D6FF" stop-opacity="0.95"/>
+      <stop offset="0.267" stop-color="#52D6FF" stop-opacity="0.839"/>
+      <stop offset="0.413" stop-color="#52D6FF" stop-opacity="0.577"/>
+      <stop offset="0.56" stop-color="#52D6FF" stop-opacity="0.308"/>
+      <stop offset="0.707" stop-color="#52D6FF" stop-opacity="0.124"/>
+      <stop offset="0.853" stop-color="#52D6FF" stop-opacity="0.033"/>
+      <stop offset="1" stop-color="#52D6FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="spotSource" cx="0" cy="0" r="1" gradientTransform="translate(104 228) scale(28 44)" gradientUnits="userSpaceOnUse">
+      <stop offset="0.42" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="0.517" stop-color="#FFFFFF" stop-opacity="0.883"/>
+      <stop offset="0.613" stop-color="#FFFFFF" stop-opacity="0.608"/>
+      <stop offset="0.71" stop-color="#FFFFFF" stop-opacity="0.324"/>
+      <stop offset="0.807" stop-color="#FFFFFF" stop-opacity="0.13"/>
+      <stop offset="0.903" stop-color="#FFFFFF" stop-opacity="0.035"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="spotTarget" cx="0" cy="0" r="1" gradientTransform="translate(352 226) scale(28 44)" gradientUnits="userSpaceOnUse">
+      <stop offset="0.42" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="0.517" stop-color="#FFFFFF" stop-opacity="0.883"/>
+      <stop offset="0.613" stop-color="#FFFFFF" stop-opacity="0.608"/>
+      <stop offset="0.71" stop-color="#FFFFFF" stop-opacity="0.324"/>
+      <stop offset="0.807" stop-color="#FFFFFF" stop-opacity="0.13"/>
+      <stop offset="0.903" stop-color="#FFFFFF" stop-opacity="0.035"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="lens">
+      <rect x="104" y="104" width="248" height="248" rx="58"/>
+    </clipPath>
+    <clipPath id="icon">
+      <rect width="456" height="456" rx="102"/>
+    </clipPath>
   </defs>
-  <rect width="456" height="456" rx="96" fill="url(#background)"/>
-  <path d="M226 204H354C371 204 384 217 384 234V342C384 359 371 372 354 372H212C195 372 182 359 182 342V234C182 222 189 211 199 206L140 147C131 138 141 123 153 130L226 204Z" fill="url(#target)"/>
-  <path d="M102 84H244C261 84 274 97 274 114V222C274 239 261 252 244 252H230L316 326C326 335 316 350 304 343L196 252H102C85 252 72 239 72 222V114C72 97 85 84 102 84Z" fill="url(#source)"/>
-  <g fill="#FFF8E8" fill-opacity="0.9">
-    <circle cx="108" cy="130" r="10"/>
-    <rect x="132" y="120" width="96" height="20" rx="10"/>
-    <circle cx="108" cy="168" r="10"/>
-    <rect x="132" y="158" width="78" height="20" rx="10"/>
-    <circle cx="108" cy="206" r="10"/>
-    <rect x="132" y="196" width="104" height="20" rx="10"/>
+  <g clip-path="url(#icon)">
+    <rect width="456" height="456" fill="url(#ground)"/>
+    <rect width="456" height="456" fill="url(#halo)"/>
+
+    <!-- The warm light of the source text enters on the left. The cool light of the translation leaves on the right. -->
+    <rect width="228" height="456" fill="url(#coral)"/>
+    <rect width="228" height="456" fill="url(#amber)"/>
+    <rect x="228" width="228" height="456" fill="url(#mint)"/>
+    <rect x="228" width="228" height="456" fill="url(#blue)"/>
+    <g fill="url(#source)" fill-opacity="0.12">
+      <path d="M120 211.2Q62 199.2 -22 146V318Q62 260.4 120 244.8Z"/>
+      <path d="M120 211.8Q62 200.4 -22 148V316Q62 259.2 120 244.2Z"/>
+      <path d="M120 212.4Q62 201.6 -22 150V314Q62 258 120 243.6Z"/>
+      <path d="M120 213Q62 202.8 -22 152V312Q62 256.8 120 243Z"/>
+      <path d="M120 213.6Q62 204 -22 154V310Q62 255.6 120 242.4Z"/>
+      <path d="M120 214.2Q62 205.2 -22 156V308Q62 254.4 120 241.8Z"/>
+      <path d="M120 214.8Q62 206.4 -22 158V306Q62 253.2 120 241.2Z"/>
+      <path d="M120 215.4Q62 207.6 -22 160V304Q62 252 120 240.6Z"/>
+      <path d="M120 216Q62 208.8 -22 162V302Q62 250.8 120 240Z"/>
+      <path d="M120 216.6Q62 210 -22 164V300Q62 249.6 120 239.4Z"/>
+      <path d="M120 217.2Q62 211.2 -22 166V298Q62 248.4 120 238.8Z"/>
+      <path d="M120 217.8Q62 212.4 -22 168V296Q62 247.2 120 238.2Z"/>
+      <path d="M120 218.4Q62 213.6 -22 170V294Q62 246 120 237.6Z"/>
+      <path d="M120 219Q62 214.8 -22 172V292Q62 244.8 120 237Z"/>
+    </g>
+    <g fill="url(#target)" fill-opacity="0.12">
+      <path d="M336 211.2Q394 196.8 478 134V306Q394 258 336 244.8Z"/>
+      <path d="M336 211.8Q394 198 478 136V304Q394 256.8 336 244.2Z"/>
+      <path d="M336 212.4Q394 199.2 478 138V302Q394 255.6 336 243.6Z"/>
+      <path d="M336 213Q394 200.4 478 140V300Q394 254.4 336 243Z"/>
+      <path d="M336 213.6Q394 201.6 478 142V298Q394 253.2 336 242.4Z"/>
+      <path d="M336 214.2Q394 202.8 478 144V296Q394 252 336 241.8Z"/>
+      <path d="M336 214.8Q394 204 478 146V294Q394 250.8 336 241.2Z"/>
+      <path d="M336 215.4Q394 205.2 478 148V292Q394 249.6 336 240.6Z"/>
+      <path d="M336 216Q394 206.4 478 150V290Q394 248.4 336 240Z"/>
+      <path d="M336 216.6Q394 207.6 478 152V288Q394 247.2 336 239.4Z"/>
+      <path d="M336 217.2Q394 208.8 478 154V286Q394 246 336 238.8Z"/>
+      <path d="M336 217.8Q394 210 478 156V284Q394 244.8 336 238.2Z"/>
+      <path d="M336 218.4Q394 211.2 478 158V282Q394 243.6 336 237.6Z"/>
+      <path d="M336 219Q394 212.4 478 160V280Q394 242.4 336 237Z"/>
+    </g>
+    <g fill="none" stroke-width="2.4">
+      <path d="M112 221Q54 216.48 -22 166" stroke="#FF6C86"/>
+      <path d="M112 223.8Q54 221.28 -22 192.4" stroke="#FF7D7A"/>
+      <path d="M112 226.6Q54 226.08 -22 218.8" stroke="#FF8E6E"/>
+      <path d="M112 229.4Q54 230.88 -22 245.2" stroke="#FFA062"/>
+      <path d="M112 232.2Q54 235.68 -22 271.6" stroke="#FFB156"/>
+      <path d="M112 235Q54 240.48 -22 298" stroke="#FFC24A"/>
+      <path d="M344 221Q402 215.04 478 154" stroke="#5CF0C4"/>
+      <path d="M344 223.8Q402 219.84 478 180.4" stroke="#5CE3D8"/>
+      <path d="M344 226.6Q402 224.64 478 206.8" stroke="#5CD5EB"/>
+      <path d="M344 229.4Q402 229.44 478 233.2" stroke="#5CC8FF"/>
+      <path d="M344 232.2Q402 234.24 478 259.6" stroke="#80B0FF"/>
+      <path d="M344 235Q402 239.04 478 286" stroke="#A498FF"/>
+    </g>
+    <ellipse cx="100" cy="228" rx="66" ry="34" fill="url(#flareSource)"/>
+    <ellipse cx="356" cy="226" rx="66" ry="34" fill="url(#flareTarget)"/>
+
+    <!-- Layers replace blur, because the MAUI icon tool cannot render SVG filters. -->
+    <g fill="#8E7BFF">
+      <rect x="68.8" y="68.8" width="318.4" height="318.4" rx="93.2" fill-opacity="0.012"/>
+      <rect x="70.756" y="70.756" width="314.489" height="314.489" rx="91.244" fill-opacity="0.004"/>
+      <rect x="72.711" y="72.711" width="310.578" height="310.578" rx="89.289" fill-opacity="0.006"/>
+      <rect x="74.667" y="74.667" width="306.667" height="306.667" rx="87.333" fill-opacity="0.007"/>
+      <rect x="76.622" y="76.622" width="302.756" height="302.756" rx="85.378" fill-opacity="0.009"/>
+      <rect x="78.578" y="78.578" width="298.844" height="298.844" rx="83.422" fill-opacity="0.011"/>
+      <rect x="80.533" y="80.533" width="294.933" height="294.933" rx="81.467" fill-opacity="0.013"/>
+      <rect x="82.489" y="82.489" width="291.022" height="291.022" rx="79.511" fill-opacity="0.016"/>
+      <rect x="84.444" y="84.444" width="287.111" height="287.111" rx="77.556" fill-opacity="0.019"/>
+      <rect x="86.4" y="86.4" width="283.2" height="283.2" rx="75.6" fill-opacity="0.022"/>
+      <rect x="88.356" y="88.356" width="279.289" height="279.289" rx="73.644" fill-opacity="0.026"/>
+      <rect x="90.311" y="90.311" width="275.378" height="275.378" rx="71.689" fill-opacity="0.029"/>
+      <rect x="92.267" y="92.267" width="271.467" height="271.467" rx="69.733" fill-opacity="0.033"/>
+      <rect x="94.222" y="94.222" width="267.556" height="267.556" rx="67.778" fill-opacity="0.037"/>
+      <rect x="96.178" y="96.178" width="263.644" height="263.644" rx="65.822" fill-opacity="0.041"/>
+      <rect x="98.133" y="98.133" width="259.733" height="259.733" rx="63.867" fill-opacity="0.046"/>
+      <rect x="100.089" y="100.089" width="255.822" height="255.822" rx="61.911" fill-opacity="0.05"/>
+      <rect x="102.044" y="102.044" width="251.911" height="251.911" rx="59.956" fill-opacity="0.053"/>
+    </g>
+
+    <!-- The glass prism bends both lights along its edge. -->
+    <rect x="104" y="104" width="248" height="248" rx="58" fill="url(#glass)"/>
+    <g clip-path="url(#lens)">
+      <g fill="none" stroke="url(#bent)">
+        <rect x="104" y="104" width="248" height="248" rx="58" stroke-width="61.6" stroke-opacity="0.027"/>
+        <rect x="104" y="104" width="248" height="248" rx="58" stroke-width="58.52" stroke-opacity="0.009"/>
+        <rect x="104" y="104" width="248" height="248" rx="58" stroke-width="55.44" stroke-opacity="0.011"/>
+        <rect x="104" y="104" width="248" height="248" rx="58" stroke-width="52.36" stroke-opacity="0.014"/>
+        <rect x="104" y="104" width="248" height="248" rx="58" stroke-width="49.28" stroke-opacity="0.017"/>
+        <rect x="104" y="104" width="248" height="248" rx="58" stroke-width="46.2" stroke-opacity="0.021"/>
+        <rect x="104" y="104" width="248" height="248" rx="58" stroke-width="43.12" stroke-opacity="0.025"/>
+        <rect x="104" y="104" width="248" height="248" rx="58" stroke-width="40.04" stroke-opacity="0.03"/>
+        <rect x="104" y="104" width="248" height="248" rx="58" stroke-width="36.96" stroke-opacity="0.036"/>
+        <rect x="104" y="104" width="248" height="248" rx="58" stroke-width="33.88" stroke-opacity="0.043"/>
+        <rect x="104" y="104" width="248" height="248" rx="58" stroke-width="30.8" stroke-opacity="0.052"/>
+        <rect x="104" y="104" width="248" height="248" rx="58" stroke-width="27.72" stroke-opacity="0.061"/>
+        <rect x="104" y="104" width="248" height="248" rx="58" stroke-width="24.64" stroke-opacity="0.072"/>
+        <rect x="104" y="104" width="248" height="248" rx="58" stroke-width="21.56" stroke-opacity="0.085"/>
+        <rect x="104" y="104" width="248" height="248" rx="58" stroke-width="18.48" stroke-opacity="0.101"/>
+        <rect x="104" y="104" width="248" height="248" rx="58" stroke-width="15.4" stroke-opacity="0.119"/>
+        <rect x="104" y="104" width="248" height="248" rx="58" stroke-width="12.32" stroke-opacity="0.143"/>
+        <rect x="104" y="104" width="248" height="248" rx="58" stroke-width="9.24" stroke-opacity="0.174"/>
+        <rect x="104" y="104" width="248" height="248" rx="58" stroke-width="6.16" stroke-opacity="0.218"/>
+        <rect x="104" y="104" width="248" height="248" rx="58" stroke-width="3.08" stroke-opacity="0.284"/>
+      </g>
+      <circle cx="228" cy="228" r="112" fill="url(#lamp)"/>
+      <ellipse cx="104" cy="228" rx="58" ry="72" fill="url(#pinchSource)"/>
+      <ellipse cx="352" cy="226" rx="58" ry="72" fill="url(#pinchTarget)"/>
+      <ellipse cx="104" cy="228" rx="28" ry="44" fill="url(#spotSource)"/>
+      <ellipse cx="352" cy="226" rx="28" ry="44" fill="url(#spotTarget)"/>
+    </g>
+    <rect x="105.7" y="105.7" width="244.6" height="244.6" rx="56.3" fill="none" stroke="url(#rim)" stroke-width="3.4"/>
+
+    <!-- The spark is the translation. -->
+    <g fill="#D6CEFF">
+      <path d="M228 120Q228 228 336 228Q228 228 228 336Q228 228 120 228Q228 228 228 120Z" fill-opacity="0.008"/>
+      <path d="M228 122Q228 228 334 228Q228 228 228 334Q228 228 122 228Q228 228 228 122Z" fill-opacity="0.008"/>
+      <path d="M228 124Q228 228 332 228Q228 228 228 332Q228 228 124 228Q228 228 228 124Z" fill-opacity="0.01"/>
+      <path d="M228 126Q228 228 330 228Q228 228 228 330Q228 228 126 228Q228 228 228 126Z" fill-opacity="0.012"/>
+      <path d="M228 128Q228 228 328 228Q228 228 228 328Q228 228 128 228Q228 228 228 128Z" fill-opacity="0.016"/>
+      <path d="M228 130Q228 228 326 228Q228 228 228 326Q228 228 130 228Q228 228 228 130Z" fill-opacity="0.02"/>
+      <path d="M228 132Q228 228 324 228Q228 228 228 324Q228 228 132 228Q228 228 228 132Z" fill-opacity="0.026"/>
+      <path d="M228 134Q228 228 322 228Q228 228 228 322Q228 228 134 228Q228 228 228 134Z" fill-opacity="0.032"/>
+      <path d="M228 136Q228 228 320 228Q228 228 228 320Q228 228 136 228Q228 228 228 136Z" fill-opacity="0.04"/>
+      <path d="M228 138Q228 228 318 228Q228 228 228 318Q228 228 138 228Q228 228 228 138Z" fill-opacity="0.048"/>
+      <path d="M228 140Q228 228 316 228Q228 228 228 316Q228 228 140 228Q228 228 228 140Z" fill-opacity="0.058"/>
+      <path d="M228 142Q228 228 314 228Q228 228 228 314Q228 228 142 228Q228 228 228 142Z" fill-opacity="0.068"/>
+    </g>
+    <path d="M228 144Q228 228 312 228Q228 228 228 312Q228 228 144 228Q228 228 228 144Z" fill="#FFFFFF"/>
   </g>
-  <g fill="#F2FFFC" fill-opacity="0.9">
-    <circle cx="220" cy="286" r="10"/>
-    <rect x="244" y="276" width="104" height="20" rx="10"/>
-    <circle cx="220" cy="324" r="10"/>
-    <rect x="244" y="314" width="82" height="20" rx="10"/>
-  </g>
-  <path d="M228 185C233 210 246 223 271 228C246 233 233 246 228 271C223 246 210 233 185 228C210 223 223 210 228 185Z" fill="#FFFFFF"/>
 </svg>

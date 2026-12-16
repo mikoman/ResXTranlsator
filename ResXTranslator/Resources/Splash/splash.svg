@@ -1,30 +1,137 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg width="456" height="456" viewBox="0 0 456 456" xmlns="http://www.w3.org/2000/svg">
+<svg width="456" height="456" viewBox="56 56 344 344" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="source" x1="72" y1="252" x2="274" y2="84" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FF4F78"/>
-      <stop offset="1" stop-color="#FFB31A"/>
+    <linearGradient id="glass" x1="104" y1="104" x2="352" y2="352" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5B44D6"/>
+      <stop offset="0.5" stop-color="#3F2EB0"/>
+      <stop offset="1" stop-color="#140F4C"/>
     </linearGradient>
-    <linearGradient id="target" x1="182" y1="372" x2="384" y2="204" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#36E5AF"/>
-      <stop offset="1" stop-color="#2AA7FF"/>
+    <radialGradient id="lamp" cx="228" cy="228" r="112" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9486FF"/>
+      <stop offset="0.45" stop-color="#6C5CFF" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#5A4CFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bent" x1="104" y1="236" x2="352" y2="220" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF8C92"/>
+      <stop offset="0.3" stop-color="#E893B8"/>
+      <stop offset="0.62" stop-color="#8A86E6"/>
+      <stop offset="1" stop-color="#46BFEA"/>
     </linearGradient>
+    <linearGradient id="rim" x1="104" y1="104" x2="352" y2="352" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="0.5" stop-color="#E9DDFF" stop-opacity="0.72"/>
+      <stop offset="1" stop-color="#CFE2FF" stop-opacity="0.6"/>
+    </linearGradient>
+    <radialGradient id="pinchSource" cx="0" cy="0" r="1" gradientTransform="translate(104 228) scale(58 72)" gradientUnits="userSpaceOnUse">
+      <stop offset="0.12" stop-color="#FF8FC4" stop-opacity="0.95"/>
+      <stop offset="0.267" stop-color="#FF8FC4" stop-opacity="0.839"/>
+      <stop offset="0.413" stop-color="#FF8FC4" stop-opacity="0.577"/>
+      <stop offset="0.56" stop-color="#FF8FC4" stop-opacity="0.308"/>
+      <stop offset="0.707" stop-color="#FF8FC4" stop-opacity="0.124"/>
+      <stop offset="0.853" stop-color="#FF8FC4" stop-opacity="0.033"/>
+      <stop offset="1" stop-color="#FF8FC4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pinchTarget" cx="0" cy="0" r="1" gradientTransform="translate(352 226) scale(58 72)" gradientUnits="userSpaceOnUse">
+      <stop offset="0.12" stop-color="#52D6FF" stop-opacity="0.95"/>
+      <stop offset="0.267" stop-color="#52D6FF" stop-opacity="0.839"/>
+      <stop offset="0.413" stop-color="#52D6FF" stop-opacity="0.577"/>
+      <stop offset="0.56" stop-color="#52D6FF" stop-opacity="0.308"/>
+      <stop offset="0.707" stop-color="#52D6FF" stop-opacity="0.124"/>
+      <stop offset="0.853" stop-color="#52D6FF" stop-opacity="0.033"/>
+      <stop offset="1" stop-color="#52D6FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="spotSource" cx="0" cy="0" r="1" gradientTransform="translate(104 228) scale(28 44)" gradientUnits="userSpaceOnUse">
+      <stop offset="0.42" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="0.517" stop-color="#FFFFFF" stop-opacity="0.883"/>
+      <stop offset="0.613" stop-color="#FFFFFF" stop-opacity="0.608"/>
+      <stop offset="0.71" stop-color="#FFFFFF" stop-opacity="0.324"/>
+      <stop offset="0.807" stop-color="#FFFFFF" stop-opacity="0.13"/>
+      <stop offset="0.903" stop-color="#FFFFFF" stop-opacity="0.035"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="spotTarget" cx="0" cy="0" r="1" gradientTransform="translate(352 226) scale(28 44)" gradientUnits="userSpaceOnUse">
+      <stop offset="0.42" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="0.517" stop-color="#FFFFFF" stop-opacity="0.883"/>
+      <stop offset="0.613" stop-color="#FFFFFF" stop-opacity="0.608"/>
+      <stop offset="0.71" stop-color="#FFFFFF" stop-opacity="0.324"/>
+      <stop offset="0.807" stop-color="#FFFFFF" stop-opacity="0.13"/>
+      <stop offset="0.903" stop-color="#FFFFFF" stop-opacity="0.035"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="lens">
+      <rect x="104" y="104" width="248" height="248" rx="58"/>
+    </clipPath>
   </defs>
-  <path d="M226 204H354C371 204 384 217 384 234V342C384 359 371 372 354 372H212C195 372 182 359 182 342V234C182 222 189 211 199 206L140 147C131 138 141 123 153 130L226 204Z" fill="url(#target)"/>
-  <path d="M102 84H244C261 84 274 97 274 114V222C274 239 261 252 244 252H230L316 326C326 335 316 350 304 343L196 252H102C85 252 72 239 72 222V114C72 97 85 84 102 84Z" fill="url(#source)"/>
-  <g fill="#FFF8E8" fill-opacity="0.9">
-    <circle cx="108" cy="130" r="10"/>
-    <rect x="132" y="120" width="96" height="20" rx="10"/>
-    <circle cx="108" cy="168" r="10"/>
-    <rect x="132" y="158" width="78" height="20" rx="10"/>
-    <circle cx="108" cy="206" r="10"/>
-    <rect x="132" y="196" width="104" height="20" rx="10"/>
+
+  <!-- Layers replace blur, because the MAUI icon tool cannot render SVG filters. -->
+  <g fill="#8E7BFF">
+    <rect x="68.8" y="68.8" width="318.4" height="318.4" rx="93.2" fill-opacity="0.012"/>
+    <rect x="70.756" y="70.756" width="314.489" height="314.489" rx="91.244" fill-opacity="0.004"/>
+    <rect x="72.711" y="72.711" width="310.578" height="310.578" rx="89.289" fill-opacity="0.006"/>
+    <rect x="74.667" y="74.667" width="306.667" height="306.667" rx="87.333" fill-opacity="0.007"/>
+    <rect x="76.622" y="76.622" width="302.756" height="302.756" rx="85.378" fill-opacity="0.009"/>
+    <rect x="78.578" y="78.578" width="298.844" height="298.844" rx="83.422" fill-opacity="0.011"/>
+    <rect x="80.533" y="80.533" width="294.933" height="294.933" rx="81.467" fill-opacity="0.013"/>
+    <rect x="82.489" y="82.489" width="291.022" height="291.022" rx="79.511" fill-opacity="0.016"/>
+    <rect x="84.444" y="84.444" width="287.111" height="287.111" rx="77.556" fill-opacity="0.019"/>
+    <rect x="86.4" y="86.4" width="283.2" height="283.2" rx="75.6" fill-opacity="0.022"/>
+    <rect x="88.356" y="88.356" width="279.289" height="279.289" rx="73.644" fill-opacity="0.026"/>
+    <rect x="90.311" y="90.311" width="275.378" height="275.378" rx="71.689" fill-opacity="0.029"/>
+    <rect x="92.267" y="92.267" width="271.467" height="271.467" rx="69.733" fill-opacity="0.033"/>
+    <rect x="94.222" y="94.222" width="267.556" height="267.556" rx="67.778" fill-opacity="0.037"/>
+    <rect x="96.178" y="96.178" width="263.644" height="263.644" rx="65.822" fill-opacity="0.041"/>
+    <rect x="98.133" y="98.133" width="259.733" height="259.733" rx="63.867" fill-opacity="0.046"/>
+    <rect x="100.089" y="100.089" width="255.822" height="255.822" rx="61.911" fill-opacity="0.05"/>
+    <rect x="102.044" y="102.044" width="251.911" height="251.911" rx="59.956" fill-opacity="0.053"/>
   </g>
-  <g fill="#F2FFFC" fill-opacity="0.9">
-    <circle cx="220" cy="286" r="10"/>
-    <rect x="244" y="276" width="104" height="20" rx="10"/>
-    <circle cx="220" cy="324" r="10"/>
-    <rect x="244" y="314" width="82" height="20" rx="10"/>
+
+  <!-- The glass prism bends both lights along its edge. -->
+  <rect x="104" y="104" width="248" height="248" rx="58" fill="url(#glass)"/>
+  <g clip-path="url(#lens)">
+    <g fill="none" stroke="url(#bent)">
+      <rect x="104" y="104" width="248" height="248" rx="58" stroke-width="61.6" stroke-opacity="0.027"/>
+      <rect x="104" y="104" width="248" height="248" rx="58" stroke-width="58.52" stroke-opacity="0.009"/>
+      <rect x="104" y="104" width="248" height="248" rx="58" stroke-width="55.44" stroke-opacity="0.011"/>
+      <rect x="104" y="104" width="248" height="248" rx="58" stroke-width="52.36" stroke-opacity="0.014"/>
+      <rect x="104" y="104" width="248" height="248" rx="58" stroke-width="49.28" stroke-opacity="0.017"/>
+      <rect x="104" y="104" width="248" height="248" rx="58" stroke-width="46.2" stroke-opacity="0.021"/>
+      <rect x="104" y="104" width="248" height="248" rx="58" stroke-width="43.12" stroke-opacity="0.025"/>
+      <rect x="104" y="104" width="248" height="248" rx="58" stroke-width="40.04" stroke-opacity="0.03"/>
+      <rect x="104" y="104" width="248" height="248" rx="58" stroke-width="36.96" stroke-opacity="0.036"/>
+      <rect x="104" y="104" width="248" height="248" rx="58" stroke-width="33.88" stroke-opacity="0.043"/>
+      <rect x="104" y="104" width="248" height="248" rx="58" stroke-width="30.8" stroke-opacity="0.052"/>
+      <rect x="104" y="104" width="248" height="248" rx="58" stroke-width="27.72" stroke-opacity="0.061"/>
+      <rect x="104" y="104" width="248" height="248" rx="58" stroke-width="24.64" stroke-opacity="0.072"/>
+      <rect x="104" y="104" width="248" height="248" rx="58" stroke-width="21.56" stroke-opacity="0.085"/>
+      <rect x="104" y="104" width="248" height="248" rx="58" stroke-width="18.48" stroke-opacity="0.101"/>
+      <rect x="104" y="104" width="248" height="248" rx="58" stroke-width="15.4" stroke-opacity="0.119"/>
+      <rect x="104" y="104" width="248" height="248" rx="58" stroke-width="12.32" stroke-opacity="0.143"/>
+      <rect x="104" y="104" width="248" height="248" rx="58" stroke-width="9.24" stroke-opacity="0.174"/>
+      <rect x="104" y="104" width="248" height="248" rx="58" stroke-width="6.16" stroke-opacity="0.218"/>
+      <rect x="104" y="104" width="248" height="248" rx="58" stroke-width="3.08" stroke-opacity="0.284"/>
+    </g>
+    <circle cx="228" cy="228" r="112" fill="url(#lamp)"/>
+    <ellipse cx="104" cy="228" rx="58" ry="72" fill="url(#pinchSource)"/>
+    <ellipse cx="352" cy="226" rx="58" ry="72" fill="url(#pinchTarget)"/>
+    <ellipse cx="104" cy="228" rx="28" ry="44" fill="url(#spotSource)"/>
+    <ellipse cx="352" cy="226" rx="28" ry="44" fill="url(#spotTarget)"/>
   </g>
-  <path d="M228 185C233 210 246 223 271 228C246 233 233 246 228 271C223 246 210 233 185 228C210 223 223 210 228 185Z" fill="#FFFFFF"/>
+  <rect x="105.7" y="105.7" width="244.6" height="244.6" rx="56.3" fill="none" stroke="url(#rim)" stroke-width="3.4"/>
+
+  <!-- The spark is the translation. -->
+  <g fill="#D6CEFF">
+    <path d="M228 120Q228 228 336 228Q228 228 228 336Q228 228 120 228Q228 228 228 120Z" fill-opacity="0.008"/>
+    <path d="M228 122Q228 228 334 228Q228 228 228 334Q228 228 122 228Q228 228 228 122Z" fill-opacity="0.008"/>
+    <path d="M228 124Q228 228 332 228Q228 228 228 332Q228 228 124 228Q228 228 228 124Z" fill-opacity="0.01"/>
+    <path d="M228 126Q228 228 330 228Q228 228 228 330Q228 228 126 228Q228 228 228 126Z" fill-opacity="0.012"/>
+    <path d="M228 128Q228 228 328 228Q228 228 228 328Q228 228 128 228Q228 228 228 128Z" fill-opacity="0.016"/>
+    <path d="M228 130Q228 228 326 228Q228 228 228 326Q228 228 130 228Q228 228 228 130Z" fill-opacity="0.02"/>
+    <path d="M228 132Q228 228 324 228Q228 228 228 324Q228 228 132 228Q228 228 228 132Z" fill-opacity="0.026"/>
+    <path d="M228 134Q228 228 322 228Q228 228 228 322Q228 228 134 228Q228 228 228 134Z" fill-opacity="0.032"/>
+    <path d="M228 136Q228 228 320 228Q228 228 228 320Q228 228 136 228Q228 228 228 136Z" fill-opacity="0.04"/>
+    <path d="M228 138Q228 228 318 228Q228 228 228 318Q228 228 138 228Q228 228 228 138Z" fill-opacity="0.048"/>
+    <path d="M228 140Q228 228 316 228Q228 228 228 316Q228 228 140 228Q228 228 228 140Z" fill-opacity="0.058"/>
+    <path d="M228 142Q228 228 314 228Q228 228 228 314Q228 228 142 228Q228 228 228 142Z" fill-opacity="0.068"/>
+  </g>
+  <path d="M228 144Q228 228 312 228Q228 228 228 312Q228 228 144 228Q228 228 228 144Z" fill="#FFFFFF"/>
 </svg>
