@@ -31,7 +31,12 @@ sealed class StringTableView : UIView, IUITableViewDataSource, IUITableViewDeleg
 
     readonly UITableView _table = new(CGRect.Empty, UITableViewStyle.Plain);
     readonly ColumnHeader _header = new();
-    readonly UIView _hover = new() { BackgroundColor = UIColor.QuaternarySystemFill, Alpha = 0 };
+    readonly UIView _hover = new()
+    {
+        BackgroundColor = UIColor.QuaternarySystemFill,
+        Alpha = 0,
+        UserInteractionEnabled = false
+    };
     readonly UILabel _emptyLabel = Prism.CreateLabel(13, UIFontWeight.Regular, UIColor.SecondaryLabel);
     IReadOnlyList<SourceSection> _sections = [];
     RowState[][] _rows = [];

@@ -34,6 +34,10 @@ abstract class HoverControl : UIControl
 
     nfloat RestingAlpha { get; }
 
+    /// <summary>Sends every click to the control, not to a view that decorates it.</summary>
+    public override UIView? HitTest(CGPoint point, UIEvent? uiEvent) =>
+        base.HitTest(point, uiEvent) is null ? null : this;
+
     void OnHover(UIHoverGestureRecognizer gesture)
     {
         var isInside = Enabled &&

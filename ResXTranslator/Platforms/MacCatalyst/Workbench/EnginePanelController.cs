@@ -147,7 +147,7 @@ sealed class EnginePanelController : UIViewController, IUITableViewDataSource, I
             foreach (var provider in providers)
             {
                 var row = new ProviderRow(provider) { Frame = new CGRect(10, top, ListWidth - 20, 32) };
-                row.AddTarget((_, _) => _ = SelectProviderAsync(provider.Id), UIControlEvent.PrimaryActionTriggered);
+                row.AddTarget((_, _) => _ = SelectProviderAsync(provider.Id), UIControlEvent.TouchUpInside);
                 _providers.Add(row);
                 _providerList.AddSubview(row);
                 top += 33;

@@ -71,8 +71,8 @@ sealed class WorkbenchContentController : UIViewController, IUIDropInteractionDe
 
         SourceSlab.AccessibilityHint = "Opens another file or folder";
         TargetSlab.AccessibilityHint = "Opens the language list";
-        SourceSlab.AddTarget((_, _) => ChooseFile(), UIControlEvent.PrimaryActionTriggered);
-        TargetSlab.AddTarget((_, _) => ChooseLanguage(), UIControlEvent.PrimaryActionTriggered);
+        SourceSlab.AddTarget((_, _) => ChooseFile(), UIControlEvent.TouchUpInside);
+        TargetSlab.AddTarget((_, _) => ChooseLanguage(), UIControlEvent.TouchUpInside);
 
         _rim.Layer.BorderWidth = 3;
         _rim.Layer.BorderColor = Prism.Amber.CGColor;

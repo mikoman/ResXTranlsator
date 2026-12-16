@@ -78,7 +78,7 @@ sealed class WorkbenchInspectorController(TranslationWorkspace workspace) : UIVi
 
     void BuildSetup()
     {
-        _engine.AddTarget((_, _) => OpenEngine(), UIControlEvent.PrimaryActionTriggered);
+        _engine.AddTarget((_, _) => OpenEngine(), UIControlEvent.TouchUpInside);
         _engine.HeightAnchor.ConstraintEqualTo(70).Active = true;
 
         _limit.AddTarget((_, _) => workspace.SaveConcurrency(_limit.Value), UIControlEvent.ValueChanged);

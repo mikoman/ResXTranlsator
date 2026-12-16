@@ -30,7 +30,9 @@ sealed class LanguagePaletteController : UIViewController, IUITableViewDataSourc
         UIFontWeight.Regular,
         UIColor.SecondaryLabel,
         "No language matches this search.");
-    readonly UIView _highlight = new() { BackgroundColor = Prism.Indigo };
+
+    // The highlight follows the pointer, so it must let the click reach the row.
+    readonly UIView _highlight = new() { BackgroundColor = Prism.Indigo, UserInteractionEnabled = false };
     IReadOnlyList<TargetLanguageOption> _languages = LanguageCatalog.All;
     int _index;
 
