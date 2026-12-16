@@ -9,12 +9,13 @@
   [![.NET MAUI](https://img.shields.io/badge/.NET_MAUI-native_apps-512BD4)](https://learn.microsoft.com/dotnet/maui/)
   [![Microsoft.Extensions.AI](https://img.shields.io/badge/Microsoft.Extensions.AI-provider_neutral-6467F2)](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
   [![Desktop](https://img.shields.io/badge/Desktop-macOS_%7C_Windows-000000)](#platform-status)
+  [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
   Select a file or a RESX folder. Connect a provider. Select a model. Select a target language. Translate the content into separate output files.
 </div>
 
 > [!IMPORTANT]
-> Build this personal project from source. The repository has no signed installers or open-source license.
+> Build this personal project from source. The repository has no signed installers.
 > The default translation instructions cover sports fan engagement and ticketing.
 > Review all machine translations before you release them.
 
@@ -37,6 +38,7 @@
 - [Known limitations](#known-limitations)
 - [Contributing](#contributing)
 - [Inspiration](#inspiration)
+- [License](#license)
 
 ## What the app does
 
@@ -593,7 +595,6 @@ Other provider, RESX, storage, HTTP, JSON, and CSV operations use .NET and platf
 - Spreadsheet input must follow the [translation-audit structure](#spreadsheet-format).
 - Model prices in the app do not guarantee the final cost.
 - The repository has no automated test project, packaged release pipeline, or distribution signing configuration.
-- The repository has no license file. Check the license status before you reuse or redistribute the code.
 
 ## Contributing
 
@@ -617,3 +618,7 @@ These localization tools inspired ResXTranslator:
 - [Resx-Translator by DamienDoumer](https://github.com/DamienDoumer/Resx-Translator)
 
 ResXTranslator uses .NET MAUI for this repository's desktop translation needs. macOS is its primary development platform.
+
+## License
+
+ResXTranslator is available under the [MIT License](LICENSE).
